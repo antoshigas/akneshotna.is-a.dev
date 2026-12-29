@@ -196,7 +196,7 @@
       position: fixed;
       inset: 0 auto auto 0;
       pointer-events: none;
-      filter: drop-shadow(0 0 5px #9060ff99);
+      filter: drop-shadow(0 0 5px #22c55e99);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -571,7 +571,7 @@
     function elephant() {
       const points = [];
 
-      function trace(d, color = '#c084fc', size = 2, spacing = 2.6) {
+      function trace(d, color = '#4ade80', size = 2, spacing = 2.6) {
         const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
         path.setAttribute('d', d);
         const length = path.getTotalLength();
@@ -586,9 +586,9 @@
         }
       }
 
-      const ice = '#a5eaff';
+      const ice = '#bbf7d0';
       const mint = '#86efac';
-      const dim = '#7664cf';
+      const dim = '#15803d';
 
       // Far legs, belly and tail
       trace('M219 213 Q215 249 239 280 Q241 290 211 285 M354 212 Q337 240 346 274 Q348 289 286 282 Q280 276 290 264 L302 226', dim);
@@ -613,7 +613,7 @@
       trace('M205 41 C156 12 110 44 106 108 C98 162 89 206 63 195 Q42 187 49 146 Q40 137 25 144 C8 231 88 269 126 186 L135 169', ice, 2.4);
       trace('M25 144 Q36 153 49 146', ice);
       for (let i = 1; i <= 5; i++) {
-        trace('M' + (25 + 4 * i) + ' 155 C' + (14 + 6 * i) + ' ' + (228 - i * 6) + ' ' + (87 + i * 2) + ' ' + (260 - i * 9) + ' ' + (123 - i * 4) + ' 157', '#8497f6', 1.45, 3.8);
+        trace('M' + (25 + 4 * i) + ' 155 C' + (14 + 6 * i) + ' ' + (228 - i * 6) + ' ' + (87 + i * 2) + ' ' + (260 - i * 9) + ' ' + (123 - i * 4) + ' 157', '#22c55e', 1.45, 3.8);
       }
       trace('M111 128 l13 4 M107 139 l12 4 M104 151 l9 3 M100 162 l8 3', ice, 1.4);
       trace('M126 94 Q139 84 152 94', dim);
@@ -624,7 +624,7 @@
       // Fan of nested contours around the ear
       trace('M174 122 C139 41 236 11 293 76 C319 109 268 189 219 196 Q187 198 181 146', ice, 2.5);
       for (let i = 1; i <= 7; i++) {
-        trace('M' + (174 + i * 3) + ' 105 C' + (152 + i * 5) + ' ' + (36 + i * 6) + ' ' + (244 - i * 2) + ' ' + (22 + i * 6) + ' ' + (292 - i * 4) + ' ' + (82 + i * 2) + ' Q' + (302 - i * 5) + ' ' + (147 - i * 2) + ' 221 ' + (193 - i * 5) + ' Q201 ' + (198 - i * 5) + ' ' + (185 + i * 3) + ' 145', '#a78bfa', 1.4, 3.4);
+        trace('M' + (174 + i * 3) + ' 105 C' + (152 + i * 5) + ' ' + (36 + i * 6) + ' ' + (244 - i * 2) + ' ' + (22 + i * 6) + ' ' + (292 - i * 4) + ' ' + (82 + i * 2) + ' Q' + (302 - i * 5) + ' ' + (147 - i * 2) + ' 221 ' + (193 - i * 5) + ' Q201 ' + (198 - i * 5) + ' ' + (185 + i * 3) + ' 145', '#16a34a', 1.4, 3.4);
       }
       for (const x of [198, 246]) {
         trace('M' + x + ' 138 l6 -30 h10 q12 0 7 12 q-3 7 -19 6', mint, 2.8, 1.6);
