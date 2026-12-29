@@ -289,9 +289,9 @@
         [frame(' */')],
         [kw('final'), plain(' '), kw('class'), plain(' '), type('Anton')],
         [plain('{')],
-        [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', 'summon'), plain('(): '), type('ElePHPant')],
+        [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', 'summon'), plain('(): '), kw('void')],
         [plain('    {')],
-        [plain('        '), kw('return'), plain(' '), kw('new'), plain(' '), type('ElePHPant'), plain('();')],
+        [plain('        '), kw('new'), plain(' '), type('ElePHPant'), plain('()->'), token('fn', 'draw'), plain('('), kw('new'), plain(' '), type('Canvas'), plain('());')],
         [plain('    }')],
       ];
     }
@@ -334,7 +334,7 @@
     const CLOSING_LINES = [[plain('}')]];
 
     // The terminal: running the class summons the elephant, clearing brings the code back.
-    const RUN_COMMAND = [[plain("php -r '(new "), type('Kurnickij\\Anton'), plain(')->'), token('fn', 'summon'), plain("();'")]];
+    const RUN_COMMAND = [[plain("php -r '"), kw('new'), plain(' '), type('Kurnickij\\Anton'), plain('()->'), token('fn', 'summon'), plain("();'")]];
     const CLEAR_COMMAND = [[plain('clear')]];
 
     /* ---------- Elements ---------- */
@@ -413,8 +413,10 @@
       const style = getComputedStyle(pre);
       const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
       const paddingY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-      // One extra column keeps the cursor inside the box on the longest line.
-      pre.style.width = Math.ceil((longest + 1) * measureColumnWidth() + paddingX) + 'px';
+      // One extra column keeps the cursor inside the box on the longest line;
+      // rounding must not push the box past the viewport.
+      const width = Math.ceil((longest + 1) * measureColumnWidth() + paddingX);
+      pre.style.width = Math.min(width, document.documentElement.clientWidth) + 'px';
       pre.style.minHeight = Math.ceil(all.length * parseFloat(style.lineHeight) + paddingY) + 'px';
       return true;
     }
