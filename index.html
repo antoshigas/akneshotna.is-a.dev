@@ -25,6 +25,13 @@
 
     @media (max-width: 420px) { body { font-size: 13px; } }
 
+    @media (max-width: 600px) {
+      .tab { padding: .4em 0 .35em; }
+      .status { padding-top: .35em; padding-bottom: .4em; }
+      .terminal { min-height: 40px; padding-top: .45em; padding-bottom: .45em; }
+      pre { padding-top: .5rem; padding-bottom: .5rem; }
+    }
+
     main {
       min-height: 100vh;
       display: grid;
@@ -80,7 +87,6 @@
     .fn      { color: #7dd3fc; }
     .plain   { color: #e2e8f0; }
     .doc     { color: #9fb0c8; }
-    .meta    { color: #8494ad; }
     .frame   { color: #64748b; }
     .tag     { color: #86efac; }
 
@@ -156,6 +162,11 @@
       }
     }
 
+    /* The command may wrap on the narrowest phones instead of overflowing */
+    @media (max-width: 420px) {
+      .terminal { white-space: pre-wrap; }
+    }
+
     .elephant {
       position: fixed;
       inset: 0 auto auto 0;
@@ -188,12 +199,7 @@
     const NAME = 'Anton Kurnickij';
     const ROLE = 'full-stack web developer, Germany.';
     const BIO = 'PHP since university. I build web and mobile apps, online shops and APIs '
-      + 'with PHP, Laravel and Vue. When a library I use breaks, I fix it and send the '
-      + 'patch upstream. I code with and without AI. When I use it, I prefer Claude and GLM.';
-    const EDUCATION = [
-      'Master of Science in Information Technology, Tver State University, 2015',
-      'Engineer in Information Technology, Ingenieurkammer Bremen, 2017',
-    ];
+      + 'with PHP, Laravel and Vue. I code with and without AI and prefer Claude and GLM.';
     const LINKS = [
       { href: 'https://github.com/antoshigas', text: 'github.com/antoshigas' },
       { href: 'https://www.linkedin.com/in/antonkurnickij/', text: 'linkedin.com/in/antonkurnickij' },
@@ -250,8 +256,6 @@
         ...headerLines(columns),
         [frame(' *')],
         ...wrap(BIO, prose).map((line) => docLine('doc', line)),
-        [frame(' *')],
-        ...EDUCATION.flatMap((entry) => wrap(entry, columns - 3).map((line) => docLine('meta', line))),
         [frame(' *')],
         ...LINKS.map(({ href, text }) => [frame(' * '), token('tag', '@link'), plain(' '), token('plain', text, href)]),
         [frame(' */')],
@@ -362,7 +366,7 @@
     const typing = { segment: 0, line: 0, token: 0, char: 0, column: 1, element: null, done: false };
 
     function delay(cls) {
-      const comment = cls === 'doc' || cls === 'meta' || cls === 'frame';
+      const comment = cls === 'doc' || cls === 'frame';
       return comment ? 3 + Math.random() * 6 : 8 + Math.random() * 16;
     }
 
