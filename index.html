@@ -285,7 +285,8 @@
       const style = getComputedStyle(pre);
       const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
       const available = document.documentElement.clientWidth - paddingX;
-      return Math.min(MAX_COLUMNS, Math.floor(available / measureColumnWidth()));
+      // One column is kept free for the cursor at the end of the longest line.
+      return Math.min(MAX_COLUMNS, Math.floor(available / measureColumnWidth()) - 1);
     }
 
     // Builds the lines for the current viewport and reserves the final box,
@@ -303,7 +304,8 @@
       const style = getComputedStyle(pre);
       const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
       const paddingY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-      pre.style.width = Math.ceil(longest * measureColumnWidth() + paddingX) + 'px';
+      // One extra column keeps the cursor inside the box on the longest line.
+      pre.style.width = Math.ceil((longest + 1) * measureColumnWidth() + paddingX) + 'px';
       pre.style.minHeight = Math.ceil((all.length + 1) * parseFloat(style.lineHeight) + paddingY) + 'px';
       return true;
     }
