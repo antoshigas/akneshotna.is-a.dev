@@ -1,989 +1,612 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<title>Anton Kurnickij</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0b1020">
-<meta name="color-scheme" content="dark">
-<meta name="description" content="Anton Kurnickij — PHP developer.">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAADJElEQVRIDe1UXUhTYRj+vnPOzjZ/pjiXZhrNNd1MlqaIgS37I7MfgrAwCrzrtsDLLiMhuukuAi+CCgopFhVlsYnaXIa6MrfZNn8m+3Epy3S67ezs9DpBxzZZFtLNzsXhPed73+d5n+f73g9n5u5B2/kQ2wm+ip0mSOlw2qKUFlEpM5ImhFkmHAmTBIkRZlcDiiJ5STP/joCTF6oayk+WSpQUSbt8k+9Gu8bdRh5JJ3LgLU4yF2ZZWYHy3hWNRCRkOYQ4BG+ff/Hms7YvM4ZEjj9SwHEcw4YITNCUgENMBp3Focjzz11Gx0B+dkFL3TVxdk7T/tYRhz5RQQoC8BegswQ5tVJ1c9WlD2Manenl7IKz/clFk2uY4yLw1MmOSUQ1QjoDJ8IjlJwAKgEXY2K3eK9acbpReU5eqBAJ0IBNizGeW/J4fzn5lCDALJ+tvqrYWcmEUf/3t8nwkxFA12DCQfmJ4/su1JY2SrKFyyFk81j01u7hqX4eyQOvCJIIhYMnKltunOoQ8PiP9fe1Yy/AwESOeAXQuKqkvr35TolYBlvo8jnej/b0jr8xu4aXAgs0xScwCSjQROkO5fWm20Ka/9TQ+UB3i4z+T00AlcV5MkWRbCmADHZtZ0+H2TkEZQI6U8DLWK9nWKZWejg/S2T3Tj/su4sRAX6ur8YG8Qoogmf3jg1ODJUVVjWUHVUWVRunP/ZaXhsd+vlFL0wTDFe0nsvJEAtptBzyB8MrBJEcHTJJWpAbSwjuzi26u0e7hqf6gkywOK/0gLT6SMWZQ4rzUkm5Y962sOKDPUAYM+GAbdY2OKGbnrPCPMeCxMbxBLAG9RziPD8dsKs6s8Y+a6WpTGl+eb1c9c1psrhHQCU4WbGrpk6mjnD464xhdd424UhCABzQEVgBhqwwfotrRGvSfLJr/YGgbdbk9E3CUogNNKla29SXSZz3yvgoCp9cRPwexKqLqiH5PCE0aHEbTa4hOPtrlwGJqckf5u5RndVjiyuJ+9zqXbRRzkbYCMeC1s3u0bXUFAo28BIiMIpEaycqYS3mx6bHKybnn8I0QUr70hb9f4t+A8MeM6HXeMDfAAAAAElFTkSuQmCC">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<style>
-  html{height:100%;overflow-x:hidden}
-  body{min-height:100%;margin:0;background:#0b1020;color:#e2e8f0;display:grid;place-items:center;
-    font:500 clamp(13px,1.1vw,16.5px)/1.4 ui-monospace,"SF Mono",Menlo,Consolas,monospace;-webkit-font-smoothing:antialiased}
-  @media(max-width:600px){body{font-size:14px}}
-  @media(max-width:420px){body{font-size:13px}}
-  pre{margin:0;white-space:pre;max-width:100%;box-sizing:border-box;
-    padding:1rem max(1.2rem,env(safe-area-inset-right)) 1rem max(1.2rem,env(safe-area-inset-left))}
-  .k{color:#c084fc}.t{color:#fbbf24}.f{color:#7dd3fc}.m{color:#e2e8f0}
-  .c{color:#9fb0c8}.e{color:#8494ad}.d{color:#64748b}.g{color:#86efac}
-  a{color:#e2e8f0;text-decoration:underline;text-decoration-color:#64748b;text-decoration-thickness:1px;text-underline-offset:.22em;transition:color .2s,text-decoration-color .2s}
-  a:hover,a:focus-visible{color:#c084fc;text-decoration-color:#c084fc;outline:none}
-  .cur{display:inline-block;width:.55em;height:1.15em;background:#e2e8f0;vertical-align:-.2em;animation:b 1s steps(1) infinite}
-  @keyframes b{50%{opacity:0}}
-  .act{cursor:pointer;display:inline-block;transition:opacity .3s;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
-  .act:active .f{color:#e9d5ff;border-color:#e9d5ff}
-  .act .f{color:#a78bfa;border-bottom:1px dashed #a78bfa}
-  .act:hover .f,.act:focus-visible .f{color:#e9d5ff;border-color:#e9d5ff}
-  .act:focus-visible{outline:1px solid #c084fc;outline-offset:3px}
-  canvas{position:fixed;pointer-events:none;filter:drop-shadow(0 0 5px #9060ff99)}
-  @media(prefers-reduced-motion:reduce){.cur{animation:none}}
-</style>
+  <meta charset="utf-8">
+  <title>Anton Kurnickij</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Anton Kurnickij — PHP developer.">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAAXNSR0IArs4c6QAAAERlWElmTU0AKgAAAAgAAYdpAAQAAAABAAAAGgAAAAAAA6ABAAMAAAABAAEAAKACAAQAAAABAAAAIKADAAQAAAABAAAAIAAAAACshmLzAAADJElEQVRIDe1UXUhTYRj+vnPOzjZ/pjiXZhrNNd1MlqaIgS37I7MfgrAwCrzrtsDLLiMhuukuAi+CCgopFhVlsYnaXIa6MrfZNn8m+3Epy3S67ezs9DpBxzZZFtLNzsXhPed73+d5n+f73g9n5u5B2/kQ2wm+ip0mSOlw2qKUFlEpM5ImhFkmHAmTBIkRZlcDiiJ5STP/joCTF6oayk+WSpQUSbt8k+9Gu8bdRh5JJ3LgLU4yF2ZZWYHy3hWNRCRkOYQ4BG+ff/Hms7YvM4ZEjj9SwHEcw4YITNCUgENMBp3Focjzz11Gx0B+dkFL3TVxdk7T/tYRhz5RQQoC8BegswQ5tVJ1c9WlD2Manenl7IKz/clFk2uY4yLw1MmOSUQ1QjoDJ8IjlJwAKgEXY2K3eK9acbpReU5eqBAJ0IBNizGeW/J4fzn5lCDALJ+tvqrYWcmEUf/3t8nwkxFA12DCQfmJ4/su1JY2SrKFyyFk81j01u7hqX4eyQOvCJIIhYMnKltunOoQ8PiP9fe1Yy/AwESOeAXQuKqkvr35TolYBlvo8jnej/b0jr8xu4aXAgs0xScwCSjQROkO5fWm20Ka/9TQ+UB3i4z+T00AlcV5MkWRbCmADHZtZ0+H2TkEZQI6U8DLWK9nWKZWejg/S2T3Tj/su4sRAX6ur8YG8Qoogmf3jg1ODJUVVjWUHVUWVRunP/ZaXhsd+vlFL0wTDFe0nsvJEAtptBzyB8MrBJEcHTJJWpAbSwjuzi26u0e7hqf6gkywOK/0gLT6SMWZQ4rzUkm5Y962sOKDPUAYM+GAbdY2OKGbnrPCPMeCxMbxBLAG9RziPD8dsKs6s8Y+a6WpTGl+eb1c9c1psrhHQCU4WbGrpk6mjnD464xhdd424UhCABzQEVgBhqwwfotrRGvSfLJr/YGgbdbk9E3CUogNNKla29SXSZz3yvgoCp9cRPwexKqLqiH5PCE0aHEbTa4hOPtrlwGJqckf5u5RndVjiyuJ+9zqXbRRzkbYCMeC1s3u0bXUFAo28BIiMIpEaycqYS3mx6bHKybnn8I0QUr70hb9f4t+A8MeM6HXeMDfAAAAAElFTkSuQmCC">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+  <style>
+    html {
+      height: 100%;
+    }
+
+    body {
+      min-height: 100%;
+      margin: 0;
+      background: #0b1020;
+      color: #e2e8f0;
+      font: 500 clamp(14px, 1.1vw, 16.5px) / 1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    @media (max-width: 420px) { body { font-size: 13px; } }
+
+    main {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+
+    pre {
+      font: inherit; /* the browser default is pre { font-family: monospace } */
+      margin: 0;
+      padding: 1rem max(1.2rem, env(safe-area-inset-right)) 1rem max(1.2rem, env(safe-area-inset-left));
+      box-sizing: border-box;
+      max-width: 100%;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    /* Syntax colours */
+    .keyword { color: #c084fc; }
+    .type    { color: #fbbf24; }
+    .fn      { color: #7dd3fc; }
+    .plain   { color: #e2e8f0; }
+    .doc     { color: #9fb0c8; }
+    .meta    { color: #8494ad; }
+    .frame   { color: #64748b; }
+    .tag     { color: #86efac; }
+
+    a {
+      color: #e2e8f0;
+      text-decoration: underline;
+      text-decoration-color: #64748b;
+      text-decoration-thickness: 1px;
+      text-underline-offset: .22em;
+      transition: color .2s, text-decoration-color .2s;
+    }
+
+    a:hover,
+    a:focus-visible {
+      color: #c084fc;
+      text-decoration-color: #c084fc;
+    }
+
+    a:focus-visible,
+    .action:focus-visible {
+      outline: 1px solid #c084fc;
+      outline-offset: 3px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: .55em;
+      height: 1.15em;
+      vertical-align: -.2em;
+      background: #e2e8f0;
+      animation: blink 1s steps(1) infinite;
+    }
+
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* The clickable method signature */
+    .action {
+      display: inline-block;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-touch-callout: none;
+      -webkit-user-select: none;
+      user-select: none;
+    }
+
+    .action .fn {
+      color: #a78bfa;
+      border-bottom: 1px dashed #a78bfa;
+    }
+
+    .action:active .fn,
+    .action:focus-visible .fn {
+      color: #e9d5ff;
+      border-color: #e9d5ff;
+    }
+
+    @media (hover: hover) {
+      .action:hover .fn {
+        color: #e9d5ff;
+        border-color: #e9d5ff;
+      }
+    }
+
+    .elephant {
+      position: fixed;
+      inset: 0 auto auto 0;
+      pointer-events: none;
+      filter: drop-shadow(0 0 5px #9060ff99);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cursor { animation: none; }
+    }
+  </style>
 </head>
 <body>
-<pre id="code" aria-label="Anton Kurnickij, PHP developer"></pre>
-<script>
-'use strict';
-const el=document.getElementById('code');
-const narrow=matchMedia('(max-width:600px)').matches;
-// how many monospace columns fit
-const probe=document.createElement('span');probe.textContent='0'.repeat(40);probe.style.visibility='hidden';
-el.appendChild(probe);const colw=probe.getBoundingClientRect().width/40;el.removeChild(probe);
-const cols=Math.min(80,Math.floor((document.documentElement.clientWidth-2*(1.2*parseFloat(getComputedStyle(document.body).fontSize)))/colw));
-function wrap(text,width,prefix,cls){
-  const out=[];let line='';
-  for(const w of text.split(' ')){
-    if(line&&(line+' '+w).length>width){out.push(line);line=w}else line=line?line+' '+w:w;
-  }
-  if(line)out.push(line);
-  return out.map(l=>[['d',prefix],[cls,l]]);
-}
+  <main>
+    <pre id="code"></pre>
+    <noscript><p>Anton Kurnickij — full-stack web developer, Germany.
+<a href="https://github.com/antoshigas">GitHub</a> · <a href="https://www.linkedin.com/in/antonkurnickij/">LinkedIn</a> · <a href="mailto:akneshotna+dev@gmail.com">E-mail</a></p></noscript>
+  </main>
 
-const bio='PHP since university. I build web and mobile apps, online shops and APIs with PHP, Laravel and Vue. When a library I use breaks, I fix it and send the patch upstream. I code with and without AI. When I use it, I prefer Claude and GLM.';
-const edu=['Master of Science in Information Technology, Tver State University, 2015','Engineer in Information Technology, Ingenieurkammer Bremen, 2017'];
-const links=[['https://github.com/antoshigas','github.com/antoshigas'],['https://www.linkedin.com/in/antonkurnickij/','linkedin.com/in/antonkurnickij'],['mailto:akneshotna+dev@gmail.com','akneshotna+dev@gmail.com']];
-const prose=Math.min(cols,72);
-const head=cols>=56?[[['d',' * '],['m','Anton Kurnickij'],['c',' \u2014 full-stack web developer, Germany.']]]
- :[[['d',' * '],['m','Anton Kurnickij']],[['d',' * '],['c','full-stack web developer, Germany.']]];
-const lines=[
- [['k','<?php']],
- [],
- [['f','declare'],['m','(strict_types=1);']],
- [],
- [['k','namespace'],['m',' '],['t','Kurnickij'],['m',';']],
- [],
- [['k','use'],['m',' '],['t','ElePHPant'],['m',';']],
- [],
- [['d','/**']],
- ...head,
- [['d',' *']],
- ...wrap(bio,prose-3,' * ','c'),
- [['d',' *']],
- ...edu.flatMap(e=>wrap(e,cols-3,' * ','e')),
- [['d',' *']],
- ...links.map(([href,text])=>[['d',' * '],['g','@link'],['m',' '],['m',text,href]]),
- [['d',' */']],
- [['k','final'],['m',' '],['k','class'],['m',' '],['t','Anton']],
- [['m','{']],
-];
-const method=(name,type)=>cols>=52
- ?[[['m','    '],['k','public'],['m',' '],['k','function'],['m',' '],['f',name],['m','(): '],['t',type],['d','  // click']],
-   [['m','    {']],
-   [['m','        '],['k','return'],['m',' '],['k','new'],['m',' '],['t',type],['m','();']],
-   [['m','    }']]]
- :[[['m','    '],['d','// click']],
-   [['m','    '],['k','public'],['m',' '],['k','function'],['m',' '],['f',name],['m','(): '],['t',type]],
-   [['m','    {']],
-   [['m','        '],['k','return'],['m',' '],['k','new'],['m',' '],['t',type],['m','();']],
-   [['m','    }']]];
-const actOff=method('summon','ElePHPant'),actOn=method('dismiss','Code');
-const tailLines=[[['m','}']]];
-const navLinks='';
+  <script>
+    'use strict';
 
-const cur=document.createElement('span');cur.className='cur';
-const source=document.createElement('span');el.append(source,cur);
-let li=0,ti=0,ci=0,spanEl=null,finished=false;
-function makeTok([cls,txt,href]){
-  const s=document.createElement(href?'a':'span');
-  if(href){s.href=href;if(!href.startsWith('mailto'))s.rel='me'}
-  if(cls)s.className=cls;return s;
-}
-function step(){
-  if(finished)return;
-  if(li>=lines.length){finish();return}
-  const tokens=lines[li];
-  if(ti>=tokens.length){source.append('\n');li++;ti=0;ci=0;spanEl=null;setTimeout(step,tokens.length?70:30);return}
-  const tok=tokens[ti];
-  if(!spanEl){spanEl=makeTok(tok);source.append(spanEl)}
-  spanEl.textContent+=tok[1][ci++];
-  if(ci>=tok[1].length){ti++;ci=0;spanEl=null}
-  setTimeout(step,'cde'.includes(tok[0])?3+Math.random()*6:8+Math.random()*16);
-}
-function skip(){
-  if(finished)return;
-  source.textContent='';
-  for(const tokens of lines){for(const t of tokens){const s=makeTok(t);s.textContent=t[1];source.append(s)}source.append('\n')}
-  finish();
-}
-function finish(){
-  finished=true;
-  removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);
-  cur.remove();
-  const act=document.createElement('span');act.className='act';act.tabIndex=0;act.setAttribute('role','button');
-  const tail=document.createElement('span');
-  el.append(act,'\n',tail);
-  renderAct(act,false);
-  for(const t of tailLines){for(const x of t){const s=makeTok(x);s.textContent=x[1];tail.append(s)}tail.append('\n')}
-  const nav=document.createElement('nav');
-  if(navLinks){nav.innerHTML=navLinks;el.appendChild(nav);requestAnimationFrame(()=>nav.classList.add('on'))}
-  const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');canvas.hidden=true;document.body.append(canvas);
-  const go=()=>toggle(source,act,tail,canvas);
-  act.addEventListener('click',go);
-  act.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
-}
-function renderAct(act,active){
-  act.textContent='';
-  const rows=active?actOn:actOff;
-  rows.forEach((tokens,i)=>{for(const t of tokens){const s=makeTok(t);s.textContent=t[1];act.append(s)}if(i<rows.length-1)act.append('\n')});
-  act.setAttribute('aria-pressed',active);act.title=active?'Back to the code':'Summon the elephant';
-  act.setAttribute('aria-label',active?'Return to the code':'Summon the PHP elephant');
-}
-{
-  const all=[...lines,...actOff,...tailLines];
-  const maxLen=Math.max(...all.map(r=>r.reduce((n,t)=>n+t[1].length,0)));
-  const pad=1.2*parseFloat(getComputedStyle(document.body).fontSize);
-  el.style.width=Math.ceil(maxLen*colw+2*Math.max(pad,0))+'px';
-  el.style.minHeight=Math.ceil((all.length+1)*parseFloat(getComputedStyle(el).lineHeight)+2*16)+'px';
-}
-addEventListener('pointerdown',skip);addEventListener('keydown',skip);
-if(location.hash==='#now'||matchMedia('(prefers-reduced-motion: reduce)').matches)skip();else setTimeout(step,400);
+    /* ---------- Content ---------- */
 
-// Sample the outlines and the fine folds at equal distances along each curve.
-function elephant(){
-  const points=[];
-  function trace(d,color='#c084fc',size=2,spacing=2.6){
-    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d',d);
-    const length=path.getTotalLength();
-    for(let i=0;i<length;i+=spacing){
-      const {x,y}=path.getPointAtLength(i);
-      points.push({x,y,color,size,delay:Math.random()*.23,
-        arc:(Math.random()-.5)*230,phase:Math.random()*Math.PI*2});
-    }
-  }
-  const ice='#a5eaff',mint='#86efac',dim='#7664cf';
-  // Far legs, belly and tail
-  trace('M219 213 Q215 249 239 280 Q241 290 211 285 M354 212 Q337 240 346 274 Q348 289 286 282 Q280 276 290 264 L302 226',dim);
-  trace('M216 207 Q286 246 354 211');
-  trace('M422 82 C471 122 432 198 474 226 Q456 224 450 203',dim);
-  // Back and weight-bearing legs
-  trace('M252 47 C296 31 387 18 424 86 C455 143 409 199 421 273 Q433 296 410 296 L358 296 Q342 294 356 274 Q365 246 348 197 Q329 160 365 129');
-  trace('M141 179 Q167 215 145 277 Q126 300 154 300 L203 300 Q221 298 207 277 Q198 245 218 195');
-  for(const x of [144,355])for(let i=0;i<3;i++)
-    trace('M'+(x+i*16)+' '+(x===144?298:294)+' q5 -17 14 0',ice,1.6);
-  for(let i=1;i<=8;i++){
-    trace('M308 '+(44+i*4)+' C400 '+(5+i*10)+' '+(462-i*6)+' 105 '+(418-i*5)+' '+(194-i*6),dim,1.3,4);
-    trace('M'+(152+i*5)+' 270 q7 -30 2 -53',dim,1.2,4);
-    trace('M'+(364+i*5)+' 188 q10 40 7 82',dim,1.2,4);
-  }
-  // Forehead and upturned trunk
-  trace('M205 41 C156 12 110 44 106 108 C98 162 89 206 63 195 Q42 187 49 146 Q40 137 25 144 C8 231 88 269 126 186 L135 169',ice,2.4);
-  trace('M25 144 Q36 153 49 146',ice);
-  for(let i=1;i<=5;i++)
-    trace('M'+(25+4*i)+' 155 C'+(14+6*i)+' '+(228-i*6)+' '+(87+i*2)+' '+(260-i*9)+' '+(123-i*4)+' 157','#8497f6',1.45,3.8);
-  trace('M111 128 l13 4 M107 139 l12 4 M104 151 l9 3 M100 162 l8 3',ice,1.4);
-  trace('M126 94 Q139 84 152 94',dim);
-  trace('M131 106 Q140 96 149 106 Q140 117 131 106 M139 104 l2 4',mint,2.6,1.6);
-  trace('M148 143 Q135 172 82 164 Q122 194 155 154',mint,2.2,2);
-  trace('M139 171 Q162 193 186 166',ice);
-  // Fan of nested contours around the ear
-  trace('M174 122 C139 41 236 11 293 76 C319 109 268 189 219 196 Q187 198 181 146',ice,2.5);
-  for(let i=1;i<=7;i++)
-    trace('M'+(174+i*3)+' 105 C'+(152+i*5)+' '+(36+i*6)+' '+(244-i*2)+' '+(22+i*6)+' '+(292-i*4)+' '+(82+i*2)+' Q'+(302-i*5)+' '+(147-i*2)+' 221 '+(193-i*5)+' Q201 '+(198-i*5)+' '+(185+i*3)+' 145','#a78bfa',1.4,3.4);
-  for(const x of [198,246])
-    trace('M'+x+' 138 l6 -30 h10 q12 0 7 12 q-3 7 -19 6',mint,2.8,1.6);
-  trace('M224 126 l6 -28 M228 109 q17 -5 14 5 l-3 12',mint,2.8,1.6);
-  return points;
-}
+    const NAME = 'Anton Kurnickij';
+    const ROLE = 'full-stack web developer, Germany.';
+    const BIO = 'PHP since university. I build web and mobile apps, online shops and APIs '
+      + 'with PHP, Laravel and Vue. When a library I use breaks, I fix it and send the '
+      + 'patch upstream. I code with and without AI. When I use it, I prefer Claude and GLM.';
+    const EDUCATION = [
+      'Master of Science in Information Technology, Tver State University, 2015',
+      'Engineer in Information Technology, Ingenieurkammer Bremen, 2017',
+    ];
+    const LINKS = [
+      { href: 'https://github.com/antoshigas', text: 'github.com/antoshigas' },
+      { href: 'https://www.linkedin.com/in/antonkurnickij/', text: 'linkedin.com/in/antonkurnickij' },
+      { href: 'mailto:akneshotna+dev@gmail.com', text: 'akneshotna+dev@gmail.com' },
+    ];
 
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let scene;
-function toggle(source,act,tail,canvas){
-  if(!scene){
-    const ctx=canvas.getContext('2d');
-    const points=elephant();
-    const chars=[];
-    const range=document.createRange();
-    for(const token of source.children){
-      for(let i=0;i<token.textContent.length;i++){
-        if(token.textContent[i]===' ')continue;
-        range.setStart(token.firstChild,i);
-        range.setEnd(token.firstChild,i+1);
-        chars.push(range.cloneRange());
+    const MAX_COLUMNS = 80;
+    const PROSE_COLUMNS = 72;
+    const ONE_LINE_SIGNATURE_COLUMNS = 52;
+
+    /* ---------- Tokens and lines ---------- */
+
+    const token = (cls, text, href) => ({ cls, text, href });
+    const kw = (text) => token('keyword', text);
+    const type = (text) => token('type', text);
+    const plain = (text) => token('plain', text);
+    const frame = (text) => token('frame', text);
+    const docLine = (cls, text) => [frame(' * '), token(cls, text)];
+
+    function wrap(text, width) {
+      const lines = [];
+      let line = '';
+      for (const word of text.split(' ')) {
+        if (line && (line + ' ' + word).length > width) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = line ? line + ' ' + word : word;
+        }
       }
+      if (line) lines.push(line);
+      return lines;
     }
-    function layout(){
-      const width=document.documentElement.clientWidth;
-      const bottom=act.getBoundingClientRect().top-10;
-      const scale=Math.min(width/510,bottom/330,1.45);
-      const ratio=Math.min(devicePixelRatio,2);
-      canvas.width=width*ratio;
-      canvas.height=bottom*ratio;
-      Object.assign(canvas.style,{left:'0',top:'0',width:width+'px',height:bottom+'px'});
-      const left=(width-500*scale)/2,top=bottom-320*scale;
-      ctx.setTransform(scale*ratio,0,0,scale*ratio,left*ratio,top*ratio);
-      const origins=chars.map(r=>r.getBoundingClientRect());
-      points.forEach((p,i)=>{
-        const rect=origins[i%origins.length];
-        p.sx=(rect.left+rect.width/2-left)/scale;
-        p.sy=(rect.top+rect.height/2-top)/scale;
+
+    function headerLines(columns) {
+      const summary = ' \u2014 ' + ROLE;
+      if (columns >= 3 + NAME.length + summary.length) {
+        return [[frame(' * '), plain(NAME), token('doc', summary)]];
+      }
+      return [[frame(' * '), plain(NAME)], docLine('doc', ROLE)];
+    }
+
+    function codeLines(columns) {
+      const prose = Math.min(columns, PROSE_COLUMNS) - 3;
+      return [
+        [kw('<?php')],
+        [],
+        [token('fn', 'declare'), plain('(strict_types=1);')],
+        [],
+        [kw('namespace'), plain(' '), type('Kurnickij'), plain(';')],
+        [],
+        [kw('use'), plain(' '), type('ElePHPant'), plain(';')],
+        [],
+        [frame('/**')],
+        ...headerLines(columns),
+        [frame(' *')],
+        ...wrap(BIO, prose).map((line) => docLine('doc', line)),
+        [frame(' *')],
+        ...EDUCATION.flatMap((entry) => wrap(entry, columns - 3).map((line) => docLine('meta', line))),
+        [frame(' *')],
+        ...LINKS.map(({ href, text }) => [frame(' * '), token('tag', '@link'), plain(' '), token('plain', text, href)]),
+        [frame(' */')],
+        [kw('final'), plain(' '), kw('class'), plain(' '), type('Anton')],
+        [plain('{')],
+      ];
+    }
+
+    // The signature is the clickable part; the body and the closing brace stay plain text.
+    function methodLines(name, returnType, columns) {
+      const signature = [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '),
+        token('fn', name), plain('(): '), type(returnType)];
+      const hint = frame('// click');
+      return {
+        signature: columns >= ONE_LINE_SIGNATURE_COLUMNS
+          ? [[...signature, plain('  '), hint]]
+          : [[plain('    '), hint], signature],
+        body: [
+          [plain('    {')],
+          [plain('        '), kw('return'), plain(' '), kw('new'), plain(' '), type(returnType), plain('();')],
+          [plain('    }')],
+        ],
+      };
+    }
+
+    const CLOSING_LINES = [[plain('}')]];
+
+    /* ---------- Elements ---------- */
+
+    const pre = document.getElementById('code');
+    const source = document.createElement('span');
+    const cursor = document.createElement('span');
+    const action = document.createElement('span');
+    const body = document.createElement('span');
+    const closing = document.createElement('span');
+    const canvas = document.createElement('canvas');
+
+    cursor.className = 'cursor';
+    action.className = 'action';
+    action.tabIndex = 0;
+    action.setAttribute('role', 'button');
+    canvas.className = 'elephant';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.hidden = true;
+
+    function tokenElement({ cls, text, href }) {
+      const el = document.createElement(href ? 'a' : 'span');
+      if (href) {
+        el.href = href;
+        if (!href.startsWith('mailto:')) el.rel = 'me';
+      }
+      el.className = cls;
+      if (text !== undefined) el.textContent = text;
+      return el;
+    }
+
+    function render(container, tokenLines) {
+      container.replaceChildren();
+      tokenLines.forEach((tokens, index) => {
+        for (const t of tokens) container.append(tokenElement(t));
+        if (index < tokenLines.length - 1) container.append('\n');
       });
     }
-    let progress=0,active=false,frame,last;
-    function draw(now){
-      const dt=Math.max(0,Math.min(50,now-last));
-      last=now;
-      progress=reduced.matches?Number(active):Math.max(0,Math.min(1,progress+dt/(active?1550:-1100)));
-      source.style.opacity=tail.style.opacity=Math.max(0,1-progress*4);
-      canvas.hidden=!progress;
-      if(!progress)return;
-      ctx.save();ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();
-      const time=reduced.matches?0:now/1000;
-      const breath=Math.sin(time*2);
-      for(const p of points){
-        const t=Math.max(0,Math.min(1,(progress-p.delay)/.77));
-        if(!t)continue;
-        const u=t*t*(3-2*t),sweep=4*u*(1-u);
-        const lift=Math.max(0,1-p.x/110)**2;
-        const x=p.sx+(p.x-p.sx)*u+sweep*p.arc;
-        const y=p.sy+(p.y-p.sy)*u-sweep*(48+p.arc*.55)
-          +u*(lift*22*Math.sin(time*2.6)-breath*3*Math.max(0,1-p.y/250));
-        const size=p.size*(1+.18*Math.sin(time*3+p.phase));
-        ctx.globalAlpha=Math.min(1,t*5)*(.84+.16*Math.cos(time*2+p.phase));
-        ctx.fillStyle=p.color;
-        ctx.fillRect(x-size/2,y-size/2,size,size);
+
+    /* ---------- Layout ---------- */
+
+    const layout = { columns: 0, lines: [], summon: null, dismiss: null };
+
+    function measureColumnWidth() {
+      const probe = document.createElement('span');
+      probe.textContent = '0'.repeat(40);
+      probe.style.visibility = 'hidden';
+      pre.appendChild(probe);
+      const width = probe.getBoundingClientRect().width / 40;
+      pre.removeChild(probe);
+      return width;
+    }
+
+    function fittingColumns() {
+      const style = getComputedStyle(pre);
+      const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      const available = document.documentElement.clientWidth - paddingX;
+      return Math.min(MAX_COLUMNS, Math.floor(available / measureColumnWidth()));
+    }
+
+    // Builds the lines for the current viewport and reserves the final box,
+    // so the page does not jump while the code is being typed.
+    function build() {
+      const columns = fittingColumns();
+      if (columns === layout.columns) return false;
+      layout.columns = columns;
+      layout.lines = codeLines(columns);
+      layout.summon = methodLines('summon', 'ElePHPant', columns);
+      layout.dismiss = methodLines('dismiss', 'Code', columns);
+
+      const all = [...layout.lines, ...layout.summon.signature, ...layout.summon.body, ...CLOSING_LINES];
+      const longest = Math.max(...all.map((line) => line.reduce((n, t) => n + t.text.length, 0)));
+      const style = getComputedStyle(pre);
+      const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
+      const paddingY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+      pre.style.width = Math.ceil(longest * measureColumnWidth() + paddingX) + 'px';
+      pre.style.minHeight = Math.ceil((all.length + 1) * parseFloat(style.lineHeight) + paddingY) + 'px';
+      return true;
+    }
+
+    /* ---------- Typing ---------- */
+
+    const typing = { line: 0, token: 0, char: 0, element: null, done: false };
+
+    function delay(cls) {
+      const comment = cls === 'doc' || cls === 'meta' || cls === 'frame';
+      return comment ? 3 + Math.random() * 6 : 8 + Math.random() * 16;
+    }
+
+    function typeNext() {
+      if (typing.done) return;
+      const lines = layout.lines;
+      if (typing.line >= lines.length) return finish();
+
+      const tokens = lines[typing.line];
+      if (typing.token >= tokens.length) {
+        source.append('\n');
+        typing.line += 1;
+        typing.token = 0;
+        typing.char = 0;
+        typing.element = null;
+        setTimeout(typeNext, tokens.length ? 70 : 30);
+        return;
       }
-      if(!reduced.matches)frame=requestAnimationFrame(draw);
-    }
-    function play(){cancelAnimationFrame(frame);last=performance.now();draw(last+1)}
-    scene=()=>{active=!active;renderAct(act,active);if(active)layout();play()};
-    window.addEventListener('resize',()=>{if(progress){layout();play()}});
-    reduced.addEventListener('change',play);
-  }
-  scene();
-}
-</script>
-<noscript><pre>&lt;?php
 
-declare(strict_types=1);
-
-namespace Kurnickij;
-
-use ElePHPant;
-
-/**
- * Anton Kurnickij — full-stack web developer, Germany.
- *
- * PHP since university. I build web and mobile apps, online shops
- * and APIs with PHP, Laravel and Vue.
- * When a library I use breaks, I fix it and send the patch upstream.
- * I code with and without AI. When I use it, I prefer Claude and GLM.';
-const edu=['Master of Science in Information Technology, Tver State University, 2015','Engineer in Information Technology, Ingenieurkammer Bremen, 2017'];
-const links=[['https://github.com/antoshigas','github.com/antoshigas'],['https://www.linkedin.com/in/antonkurnickij/','linkedin.com/in/antonkurnickij'],['mailto:akneshotna+dev@gmail.com','akneshotna+dev@gmail.com']];
-const prose=Math.min(cols,72);
-const head=cols>=56?[[['d',' * '],['m','Anton Kurnickij'],['c',' \u2014 full-stack web developer, Germany.']]]
- :[[['d',' * '],['m','Anton Kurnickij']],[['d',' * '],['c','full-stack web developer, Germany.']]];
-const lines=[
- [['k','<?php']],
- [],
- [['f','declare'],['m','(strict_types=1);']],
- [],
- [['k','namespace'],['m',' '],['t','Kurnickij'],['m',';']],
- [],
- [['k','use'],['m',' '],['t','ElePHPant'],['m',';']],
- [],
- [['d','/**']],
- ...head,
- [['d',' *']],
- ...wrap(bio,prose-3,' * ','c'),
- [['d',' *']],
- ...edu.flatMap(e=>wrap(e,cols-3,' * ','e')),
- [['d',' *']],
- ...links.map(([href,text])=>[['d',' * '],['g','@link'],['m',' '],['m',text,href]]),
- [['d',' */']],
- [['k','final'],['m',' '],['k','class'],['m',' '],['t','Anton']],
- [['m','{']],
-];
-const method=(name,type)=>cols>=52
- ?[[['m','    '],['k','public'],['m',' '],['k','function'],['m',' '],['f',name],['m','(): '],['t',type],['d','  // click']],
-   [['m','    {']],
-   [['m','        '],['k','return'],['m',' '],['k','new'],['m',' '],['t',type],['m','();']],
-   [['m','    }']]]
- :[[['m','    '],['d','// click']],
-   [['m','    '],['k','public'],['m',' '],['k','function'],['m',' '],['f',name],['m','(): '],['t',type]],
-   [['m','    {']],
-   [['m','        '],['k','return'],['m',' '],['k','new'],['m',' '],['t',type],['m','();']],
-   [['m','    }']]];
-const actOff=method('summon','ElePHPant'),actOn=method('dismiss','Code');
-const tailLines=[[['m','}']]];
-const navLinks='';
-
-const cur=document.createElement('span');cur.className='cur';
-const source=document.createElement('span');el.append(source,cur);
-let li=0,ti=0,ci=0,spanEl=null,finished=false;
-function makeTok([cls,txt,href]){
-  const s=document.createElement(href?'a':'span');
-  if(href){s.href=href;if(!href.startsWith('mailto'))s.rel='me'}
-  if(cls)s.className=cls;return s;
-}
-function step(){
-  if(finished)return;
-  if(li>=lines.length){finish();return}
-  const tokens=lines[li];
-  if(ti>=tokens.length){source.append('\n');li++;ti=0;ci=0;spanEl=null;setTimeout(step,tokens.length?70:30);return}
-  const tok=tokens[ti];
-  if(!spanEl){spanEl=makeTok(tok);source.append(spanEl)}
-  spanEl.textContent+=tok[1][ci++];
-  if(ci>=tok[1].length){ti++;ci=0;spanEl=null}
-  setTimeout(step,'cde'.includes(tok[0])?3+Math.random()*6:8+Math.random()*16);
-}
-function skip(){
-  if(finished)return;
-  source.textContent='';
-  for(const tokens of lines){for(const t of tokens){const s=makeTok(t);s.textContent=t[1];source.append(s)}source.append('\n')}
-  finish();
-}
-function finish(){
-  finished=true;
-  removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);
-  cur.remove();
-  const act=document.createElement('span');act.className='act';act.tabIndex=0;act.setAttribute('role','button');
-  const tail=document.createElement('span');
-  el.append(act,'\n',tail);
-  renderAct(act,false);
-  for(const t of tailLines){for(const x of t){const s=makeTok(x);s.textContent=x[1];tail.append(s)}tail.append('\n')}
-  const nav=document.createElement('nav');
-  if(navLinks){nav.innerHTML=navLinks;el.appendChild(nav);requestAnimationFrame(()=>nav.classList.add('on'))}
-  const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');canvas.hidden=true;document.body.append(canvas);
-  const go=()=>toggle(source,act,tail,canvas);
-  act.addEventListener('click',go);
-  act.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
-}
-function renderAct(act,active){
-  act.textContent='';
-  const rows=active?actOn:actOff;
-  rows.forEach((tokens,i)=>{for(const t of tokens){const s=makeTok(t);s.textContent=t[1];act.append(s)}if(i<rows.length-1)act.append('\n')});
-  act.setAttribute('aria-pressed',active);act.title=active?'Back to the code':'Summon the elephant';
-  act.setAttribute('aria-label',active?'Return to the code':'Summon the PHP elephant');
-}
-{
-  const all=[...lines,...actOff,...tailLines];
-  const maxLen=Math.max(...all.map(r=>r.reduce((n,t)=>n+t[1].length,0)));
-  const pad=1.2*parseFloat(getComputedStyle(document.body).fontSize);
-  el.style.width=Math.ceil(maxLen*colw+2*Math.max(pad,0))+'px';
-  el.style.minHeight=Math.ceil((all.length+1)*parseFloat(getComputedStyle(el).lineHeight)+2*16)+'px';
-}
-addEventListener('pointerdown',skip);addEventListener('keydown',skip);
-if(location.hash==='#now'||matchMedia('(prefers-reduced-motion: reduce)').matches)skip();else setTimeout(step,400);
-
-// Sample the outlines and the fine folds at equal distances along each curve.
-function elephant(){
-  const points=[];
-  function trace(d,color='#c084fc',size=2,spacing=2.6){
-    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d',d);
-    const length=path.getTotalLength();
-    for(let i=0;i<length;i+=spacing){
-      const {x,y}=path.getPointAtLength(i);
-      points.push({x,y,color,size,delay:Math.random()*.23,
-        arc:(Math.random()-.5)*230,phase:Math.random()*Math.PI*2});
-    }
-  }
-  const ice='#a5eaff',mint='#86efac',dim='#7664cf';
-  // Far legs, belly and tail
-  trace('M219 213 Q215 249 239 280 Q241 290 211 285 M354 212 Q337 240 346 274 Q348 289 286 282 Q280 276 290 264 L302 226',dim);
-  trace('M216 207 Q286 246 354 211');
-  trace('M422 82 C471 122 432 198 474 226 Q456 224 450 203',dim);
-  // Back and weight-bearing legs
-  trace('M252 47 C296 31 387 18 424 86 C455 143 409 199 421 273 Q433 296 410 296 L358 296 Q342 294 356 274 Q365 246 348 197 Q329 160 365 129');
-  trace('M141 179 Q167 215 145 277 Q126 300 154 300 L203 300 Q221 298 207 277 Q198 245 218 195');
-  for(const x of [144,355])for(let i=0;i<3;i++)
-    trace('M'+(x+i*16)+' '+(x===144?298:294)+' q5 -17 14 0',ice,1.6);
-  for(let i=1;i<=8;i++){
-    trace('M308 '+(44+i*4)+' C400 '+(5+i*10)+' '+(462-i*6)+' 105 '+(418-i*5)+' '+(194-i*6),dim,1.3,4);
-    trace('M'+(152+i*5)+' 270 q7 -30 2 -53',dim,1.2,4);
-    trace('M'+(364+i*5)+' 188 q10 40 7 82',dim,1.2,4);
-  }
-  // Forehead and upturned trunk
-  trace('M205 41 C156 12 110 44 106 108 C98 162 89 206 63 195 Q42 187 49 146 Q40 137 25 144 C8 231 88 269 126 186 L135 169',ice,2.4);
-  trace('M25 144 Q36 153 49 146',ice);
-  for(let i=1;i<=5;i++)
-    trace('M'+(25+4*i)+' 155 C'+(14+6*i)+' '+(228-i*6)+' '+(87+i*2)+' '+(260-i*9)+' '+(123-i*4)+' 157','#8497f6',1.45,3.8);
-  trace('M111 128 l13 4 M107 139 l12 4 M104 151 l9 3 M100 162 l8 3',ice,1.4);
-  trace('M126 94 Q139 84 152 94',dim);
-  trace('M131 106 Q140 96 149 106 Q140 117 131 106 M139 104 l2 4',mint,2.6,1.6);
-  trace('M148 143 Q135 172 82 164 Q122 194 155 154',mint,2.2,2);
-  trace('M139 171 Q162 193 186 166',ice);
-  // Fan of nested contours around the ear
-  trace('M174 122 C139 41 236 11 293 76 C319 109 268 189 219 196 Q187 198 181 146',ice,2.5);
-  for(let i=1;i<=7;i++)
-    trace('M'+(174+i*3)+' 105 C'+(152+i*5)+' '+(36+i*6)+' '+(244-i*2)+' '+(22+i*6)+' '+(292-i*4)+' '+(82+i*2)+' Q'+(302-i*5)+' '+(147-i*2)+' 221 '+(193-i*5)+' Q201 '+(198-i*5)+' '+(185+i*3)+' 145','#a78bfa',1.4,3.4);
-  for(const x of [198,246])
-    trace('M'+x+' 138 l6 -30 h10 q12 0 7 12 q-3 7 -19 6',mint,2.8,1.6);
-  trace('M224 126 l6 -28 M228 109 q17 -5 14 5 l-3 12',mint,2.8,1.6);
-  return points;
-}
-
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let scene;
-function toggle(source,act,tail,canvas){
-  if(!scene){
-    const ctx=canvas.getContext('2d');
-    const points=elephant();
-    const chars=[];
-    const range=document.createRange();
-    for(const token of source.children){
-      for(let i=0;i<token.textContent.length;i++){
-        if(token.textContent[i]===' ')continue;
-        range.setStart(token.firstChild,i);
-        range.setEnd(token.firstChild,i+1);
-        chars.push(range.cloneRange());
+      const t = tokens[typing.token];
+      if (!typing.element) {
+        typing.element = tokenElement({ cls: t.cls, href: t.href });
+        source.append(typing.element);
       }
+      typing.element.textContent += t.text[typing.char];
+      typing.char += 1;
+      if (typing.char >= t.text.length) {
+        typing.token += 1;
+        typing.char = 0;
+        typing.element = null;
+      }
+      setTimeout(typeNext, delay(t.cls));
     }
-    function layout(){
-      const width=document.documentElement.clientWidth;
-      const bottom=act.getBoundingClientRect().top-10;
-      const scale=Math.min(width/510,bottom/330,1.45);
-      const ratio=Math.min(devicePixelRatio,2);
-      canvas.width=width*ratio;
-      canvas.height=bottom*ratio;
-      Object.assign(canvas.style,{left:'0',top:'0',width:width+'px',height:bottom+'px'});
-      const left=(width-500*scale)/2,top=bottom-320*scale;
-      ctx.setTransform(scale*ratio,0,0,scale*ratio,left*ratio,top*ratio);
-      const origins=chars.map(r=>r.getBoundingClientRect());
-      points.forEach((p,i)=>{
-        const rect=origins[i%origins.length];
-        p.sx=(rect.left+rect.width/2-left)/scale;
-        p.sy=(rect.top+rect.height/2-top)/scale;
+
+    const MODIFIER_KEYS = ['Shift', 'Control', 'Alt', 'Meta', 'Tab'];
+
+    function skipTyping(event) {
+      if (typing.done) return;
+      if (event && event.target instanceof Element && event.target.closest('a')) return;
+      if (event && event.type === 'keydown' && MODIFIER_KEYS.includes(event.key)) return;
+      finish();
+    }
+
+    function finish() {
+      typing.done = true;
+      removeEventListener('pointerdown', skipTyping);
+      removeEventListener('keydown', skipTyping);
+      cursor.remove();
+
+      renderAll();
+      pre.append(action, '\n', body, closing);
+      document.body.append(canvas);
+
+      action.addEventListener('click', scene.toggle);
+      action.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          scene.toggle();
+        }
       });
     }
-    let progress=0,active=false,frame,last;
-    function draw(now){
-      const dt=Math.max(0,Math.min(50,now-last));
-      last=now;
-      progress=reduced.matches?Number(active):Math.max(0,Math.min(1,progress+dt/(active?1550:-1100)));
-      source.style.opacity=tail.style.opacity=Math.max(0,1-progress*4);
-      canvas.hidden=!progress;
-      if(!progress)return;
-      ctx.save();ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();
-      const time=reduced.matches?0:now/1000;
-      const breath=Math.sin(time*2);
-      for(const p of points){
-        const t=Math.max(0,Math.min(1,(progress-p.delay)/.77));
-        if(!t)continue;
-        const u=t*t*(3-2*t),sweep=4*u*(1-u);
-        const lift=Math.max(0,1-p.x/110)**2;
-        const x=p.sx+(p.x-p.sx)*u+sweep*p.arc;
-        const y=p.sy+(p.y-p.sy)*u-sweep*(48+p.arc*.55)
-          +u*(lift*22*Math.sin(time*2.6)-breath*3*Math.max(0,1-p.y/250));
-        const size=p.size*(1+.18*Math.sin(time*3+p.phase));
-        ctx.globalAlpha=Math.min(1,t*5)*(.84+.16*Math.cos(time*2+p.phase));
-        ctx.fillStyle=p.color;
-        ctx.fillRect(x-size/2,y-size/2,size,size);
+
+    function renderAll() {
+      render(source, layout.lines);
+      source.append('\n');
+      setAction(scene.summoned);
+      render(closing, CLOSING_LINES);
+      closing.append('\n');
+    }
+
+    function setAction(summoned) {
+      const method = summoned ? layout.dismiss : layout.summon;
+      render(action, method.signature);
+      render(body, method.body);
+      body.append('\n');
+      action.setAttribute('aria-label', summoned ? 'Dismiss the elephant' : 'Summon the PHP elephant');
+    }
+
+    /* ---------- The elephant ---------- */
+
+    // The outlines and folds are sampled at equal distances along each curve.
+    function elephant() {
+      const points = [];
+
+      function trace(d, color = '#c084fc', size = 2, spacing = 2.6) {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        const length = path.getTotalLength();
+        for (let i = 0; i < length; i += spacing) {
+          const { x, y } = path.getPointAtLength(i);
+          points.push({
+            x, y, color, size,
+            delay: Math.random() * .23,
+            arc: (Math.random() - .5) * 230,
+            phase: Math.random() * Math.PI * 2,
+          });
+        }
       }
-      if(!reduced.matches)frame=requestAnimationFrame(draw);
-    }
-    function play(){cancelAnimationFrame(frame);last=performance.now();draw(last+1)}
-    scene=()=>{active=!active;renderAct(act,active);if(active)layout();play()};
-    window.addEventListener('resize',()=>{if(progress){layout();play()}});
-    reduced.addEventListener('change',play);
-  }
-  scene();
-}
-</script>
-<noscript><pre>&lt;?php
 
-declare(strict_types=1);
+      const ice = '#a5eaff';
+      const mint = '#86efac';
+      const dim = '#7664cf';
 
-namespace Kurnickij;
+      // Far legs, belly and tail
+      trace('M219 213 Q215 249 239 280 Q241 290 211 285 M354 212 Q337 240 346 274 Q348 289 286 282 Q280 276 290 264 L302 226', dim);
+      trace('M216 207 Q286 246 354 211');
+      trace('M422 82 C471 122 432 198 474 226 Q456 224 450 203', dim);
 
-use ElePHPant;
-
-/**
- * Anton Kurnickij — full-stack web developer, Germany.
- *
- * I build products end to end in PHP, from data model to production.
- * Orders go in relational tables; catalog search runs on an index.
- * When a library I use breaks, I fix it and send the patch upstream.
- * I code with and without AI. When I use it, I prefer Claude and GLM.';
-const edu=['Master of Science in Information Technology, Tver State University, 2015','Engineer in Information Technology, Ingenieurkammer Bremen, 2017'];
-const links=[['https://github.com/antoshigas','github.com/antoshigas'],['https://www.linkedin.com/in/antonkurnickij/','linkedin.com/in/antonkurnickij'],['mailto:akneshotna+dev@gmail.com','akneshotna+dev@gmail.com']];
-const prose=Math.min(cols,72);
-const head=cols>=56?[[['d',' * '],['m','Anton Kurnickij'],['c',' \u2014 full-stack web developer, Germany.']]]
- :[[['d',' * '],['m','Anton Kurnickij']],[['d',' * '],['c','full-stack web developer, Germany.']]];
-const lines=[
- [['k','<?php']],
- [],
- [['f','declare'],['m','(strict_types=1);']],
- [],
- [['k','namespace'],['m',' '],['t','Kurnickij'],['m',';']],
- [],
- [['k','use'],['m',' '],['t','ElePHPant'],['m',';']],
- [],
- [['d','/**']],
- ...head,
- [['d',' *']],
- ...wrap(bio,prose-3,' * ','c'),
- [['d',' *']],
- ...edu.flatMap(e=>wrap(e,cols-3,' * ','e')),
- [['d',' *']],
- ...links.map(([href,text])=>[['d',' * '],['g','@link'],['m',' '],['m',text,href]]),
- [['d',' */']],
- [['k','final'],['m',' '],['k','class'],['m',' '],['t','Anton']],
- [['m','{']],
-];
-const method=(name,type)=>cols>=52
- ?[[['m','    '],['k','public'],['m',' '],['k','function'],['m',' '],['f',name],['m','(): '],['t',type],['d','  // click']],
-   [['m','    {']],
-   [['m','        '],['k','return'],['m',' '],['k','new'],['m',' '],['t',type],['m','();']],
-   [['m','    }']]]
- :[[['m','    '],['d','// click']],
-   [['m','    '],['k','public'],['m',' '],['k','function'],['m',' '],['f',name],['m','(): '],['t',type]],
-   [['m','    {']],
-   [['m','        '],['k','return'],['m',' '],['k','new'],['m',' '],['t',type],['m','();']],
-   [['m','    }']]];
-const actOff=method('summon','ElePHPant'),actOn=method('dismiss','Code');
-const tailLines=[[['m','}']]];
-const navLinks='';
-
-const cur=document.createElement('span');cur.className='cur';
-const source=document.createElement('span');el.append(source,cur);
-let li=0,ti=0,ci=0,spanEl=null,finished=false;
-function makeTok([cls,txt,href]){
-  const s=document.createElement(href?'a':'span');
-  if(href){s.href=href;if(!href.startsWith('mailto'))s.rel='me'}
-  if(cls)s.className=cls;return s;
-}
-function step(){
-  if(finished)return;
-  if(li>=lines.length){finish();return}
-  const tokens=lines[li];
-  if(ti>=tokens.length){source.append('\n');li++;ti=0;ci=0;spanEl=null;setTimeout(step,tokens.length?70:30);return}
-  const tok=tokens[ti];
-  if(!spanEl){spanEl=makeTok(tok);source.append(spanEl)}
-  spanEl.textContent+=tok[1][ci++];
-  if(ci>=tok[1].length){ti++;ci=0;spanEl=null}
-  setTimeout(step,'cde'.includes(tok[0])?3+Math.random()*6:8+Math.random()*16);
-}
-function skip(){
-  if(finished)return;
-  source.textContent='';
-  for(const tokens of lines){for(const t of tokens){const s=makeTok(t);s.textContent=t[1];source.append(s)}source.append('\n')}
-  finish();
-}
-function finish(){
-  finished=true;
-  removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);
-  cur.remove();
-  const act=document.createElement('span');act.className='act';act.tabIndex=0;act.setAttribute('role','button');
-  const tail=document.createElement('span');
-  el.append(act,'\n',tail);
-  renderAct(act,false);
-  for(const t of tailLines){for(const x of t){const s=makeTok(x);s.textContent=x[1];tail.append(s)}tail.append('\n')}
-  const nav=document.createElement('nav');
-  if(navLinks){nav.innerHTML=navLinks;el.appendChild(nav);requestAnimationFrame(()=>nav.classList.add('on'))}
-  const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');canvas.hidden=true;document.body.append(canvas);
-  const go=()=>toggle(source,act,tail,canvas);
-  act.addEventListener('click',go);
-  act.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
-}
-function renderAct(act,active){
-  act.textContent='';
-  const rows=active?actOn:actOff;
-  rows.forEach((tokens,i)=>{for(const t of tokens){const s=makeTok(t);s.textContent=t[1];act.append(s)}if(i<rows.length-1)act.append('\n')});
-  act.setAttribute('aria-pressed',active);act.title=active?'Back to the code':'Summon the elephant';
-  act.setAttribute('aria-label',active?'Return to the code':'Summon the PHP elephant');
-}
-{
-  const all=[...lines,...actOff,...tailLines];
-  const maxLen=Math.max(...all.map(r=>r.reduce((n,t)=>n+t[1].length,0)));
-  const pad=1.2*parseFloat(getComputedStyle(document.body).fontSize);
-  el.style.width=Math.ceil(maxLen*colw+2*Math.max(pad,0))+'px';
-  el.style.minHeight=Math.ceil((all.length+1)*parseFloat(getComputedStyle(el).lineHeight)+2*16)+'px';
-}
-addEventListener('pointerdown',skip);addEventListener('keydown',skip);
-if(location.hash==='#now'||matchMedia('(prefers-reduced-motion: reduce)').matches)skip();else setTimeout(step,400);
-
-// Sample the outlines and the fine folds at equal distances along each curve.
-function elephant(){
-  const points=[];
-  function trace(d,color='#c084fc',size=2,spacing=2.6){
-    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d',d);
-    const length=path.getTotalLength();
-    for(let i=0;i<length;i+=spacing){
-      const {x,y}=path.getPointAtLength(i);
-      points.push({x,y,color,size,delay:Math.random()*.23,
-        arc:(Math.random()-.5)*230,phase:Math.random()*Math.PI*2});
-    }
-  }
-  const ice='#a5eaff',mint='#86efac',dim='#7664cf';
-  // Far legs, belly and tail
-  trace('M219 213 Q215 249 239 280 Q241 290 211 285 M354 212 Q337 240 346 274 Q348 289 286 282 Q280 276 290 264 L302 226',dim);
-  trace('M216 207 Q286 246 354 211');
-  trace('M422 82 C471 122 432 198 474 226 Q456 224 450 203',dim);
-  // Back and weight-bearing legs
-  trace('M252 47 C296 31 387 18 424 86 C455 143 409 199 421 273 Q433 296 410 296 L358 296 Q342 294 356 274 Q365 246 348 197 Q329 160 365 129');
-  trace('M141 179 Q167 215 145 277 Q126 300 154 300 L203 300 Q221 298 207 277 Q198 245 218 195');
-  for(const x of [144,355])for(let i=0;i<3;i++)
-    trace('M'+(x+i*16)+' '+(x===144?298:294)+' q5 -17 14 0',ice,1.6);
-  for(let i=1;i<=8;i++){
-    trace('M308 '+(44+i*4)+' C400 '+(5+i*10)+' '+(462-i*6)+' 105 '+(418-i*5)+' '+(194-i*6),dim,1.3,4);
-    trace('M'+(152+i*5)+' 270 q7 -30 2 -53',dim,1.2,4);
-    trace('M'+(364+i*5)+' 188 q10 40 7 82',dim,1.2,4);
-  }
-  // Forehead and upturned trunk
-  trace('M205 41 C156 12 110 44 106 108 C98 162 89 206 63 195 Q42 187 49 146 Q40 137 25 144 C8 231 88 269 126 186 L135 169',ice,2.4);
-  trace('M25 144 Q36 153 49 146',ice);
-  for(let i=1;i<=5;i++)
-    trace('M'+(25+4*i)+' 155 C'+(14+6*i)+' '+(228-i*6)+' '+(87+i*2)+' '+(260-i*9)+' '+(123-i*4)+' 157','#8497f6',1.45,3.8);
-  trace('M111 128 l13 4 M107 139 l12 4 M104 151 l9 3 M100 162 l8 3',ice,1.4);
-  trace('M126 94 Q139 84 152 94',dim);
-  trace('M131 106 Q140 96 149 106 Q140 117 131 106 M139 104 l2 4',mint,2.6,1.6);
-  trace('M148 143 Q135 172 82 164 Q122 194 155 154',mint,2.2,2);
-  trace('M139 171 Q162 193 186 166',ice);
-  // Fan of nested contours around the ear
-  trace('M174 122 C139 41 236 11 293 76 C319 109 268 189 219 196 Q187 198 181 146',ice,2.5);
-  for(let i=1;i<=7;i++)
-    trace('M'+(174+i*3)+' 105 C'+(152+i*5)+' '+(36+i*6)+' '+(244-i*2)+' '+(22+i*6)+' '+(292-i*4)+' '+(82+i*2)+' Q'+(302-i*5)+' '+(147-i*2)+' 221 '+(193-i*5)+' Q201 '+(198-i*5)+' '+(185+i*3)+' 145','#a78bfa',1.4,3.4);
-  for(const x of [198,246])
-    trace('M'+x+' 138 l6 -30 h10 q12 0 7 12 q-3 7 -19 6',mint,2.8,1.6);
-  trace('M224 126 l6 -28 M228 109 q17 -5 14 5 l-3 12',mint,2.8,1.6);
-  return points;
-}
-
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let scene;
-function toggle(source,act,tail,canvas){
-  if(!scene){
-    const ctx=canvas.getContext('2d');
-    const points=elephant();
-    const chars=[];
-    const range=document.createRange();
-    for(const token of source.children){
-      for(let i=0;i<token.textContent.length;i++){
-        if(token.textContent[i]===' ')continue;
-        range.setStart(token.firstChild,i);
-        range.setEnd(token.firstChild,i+1);
-        chars.push(range.cloneRange());
+      // Back and weight-bearing legs
+      trace('M252 47 C296 31 387 18 424 86 C455 143 409 199 421 273 Q433 296 410 296 L358 296 Q342 294 356 274 Q365 246 348 197 Q329 160 365 129');
+      trace('M141 179 Q167 215 145 277 Q126 300 154 300 L203 300 Q221 298 207 277 Q198 245 218 195');
+      for (const x of [144, 355]) {
+        for (let i = 0; i < 3; i++) {
+          trace('M' + (x + i * 16) + ' ' + (x === 144 ? 298 : 294) + ' q5 -17 14 0', ice, 1.6);
+        }
       }
+      for (let i = 1; i <= 8; i++) {
+        trace('M308 ' + (44 + i * 4) + ' C400 ' + (5 + i * 10) + ' ' + (462 - i * 6) + ' 105 ' + (418 - i * 5) + ' ' + (194 - i * 6), dim, 1.3, 4);
+        trace('M' + (152 + i * 5) + ' 270 q7 -30 2 -53', dim, 1.2, 4);
+        trace('M' + (364 + i * 5) + ' 188 q10 40 7 82', dim, 1.2, 4);
+      }
+
+      // Forehead and upturned trunk
+      trace('M205 41 C156 12 110 44 106 108 C98 162 89 206 63 195 Q42 187 49 146 Q40 137 25 144 C8 231 88 269 126 186 L135 169', ice, 2.4);
+      trace('M25 144 Q36 153 49 146', ice);
+      for (let i = 1; i <= 5; i++) {
+        trace('M' + (25 + 4 * i) + ' 155 C' + (14 + 6 * i) + ' ' + (228 - i * 6) + ' ' + (87 + i * 2) + ' ' + (260 - i * 9) + ' ' + (123 - i * 4) + ' 157', '#8497f6', 1.45, 3.8);
+      }
+      trace('M111 128 l13 4 M107 139 l12 4 M104 151 l9 3 M100 162 l8 3', ice, 1.4);
+      trace('M126 94 Q139 84 152 94', dim);
+      trace('M131 106 Q140 96 149 106 Q140 117 131 106 M139 104 l2 4', mint, 2.6, 1.6);
+      trace('M148 143 Q135 172 82 164 Q122 194 155 154', mint, 2.2, 2);
+      trace('M139 171 Q162 193 186 166', ice);
+
+      // Fan of nested contours around the ear
+      trace('M174 122 C139 41 236 11 293 76 C319 109 268 189 219 196 Q187 198 181 146', ice, 2.5);
+      for (let i = 1; i <= 7; i++) {
+        trace('M' + (174 + i * 3) + ' 105 C' + (152 + i * 5) + ' ' + (36 + i * 6) + ' ' + (244 - i * 2) + ' ' + (22 + i * 6) + ' ' + (292 - i * 4) + ' ' + (82 + i * 2) + ' Q' + (302 - i * 5) + ' ' + (147 - i * 2) + ' 221 ' + (193 - i * 5) + ' Q201 ' + (198 - i * 5) + ' ' + (185 + i * 3) + ' 145', '#a78bfa', 1.4, 3.4);
+      }
+      for (const x of [198, 246]) {
+        trace('M' + x + ' 138 l6 -30 h10 q12 0 7 12 q-3 7 -19 6', mint, 2.8, 1.6);
+      }
+      trace('M224 126 l6 -28 M228 109 q17 -5 14 5 l-3 12', mint, 2.8, 1.6);
+
+      return points;
     }
-    function layout(){
-      const width=document.documentElement.clientWidth;
-      const bottom=act.getBoundingClientRect().top-10;
-      const scale=Math.min(width/510,bottom/330,1.45);
-      const ratio=Math.min(devicePixelRatio,2);
-      canvas.width=width*ratio;
-      canvas.height=bottom*ratio;
-      Object.assign(canvas.style,{left:'0',top:'0',width:width+'px',height:bottom+'px'});
-      const left=(width-500*scale)/2,top=bottom-320*scale;
-      ctx.setTransform(scale*ratio,0,0,scale*ratio,left*ratio,top*ratio);
-      const origins=chars.map(r=>r.getBoundingClientRect());
-      points.forEach((p,i)=>{
-        const rect=origins[i%origins.length];
-        p.sx=(rect.left+rect.width/2-left)/scale;
-        p.sy=(rect.top+rect.height/2-top)/scale;
+
+    /* ---------- Code to particles and back ---------- */
+
+    const ART = { width: 500, height: 320, margin: 10, maxScale: 1.45 };
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const scene = (() => {
+      let ctx = null;
+      let points = [];
+      let chars = [];
+      let progress = 0;
+      let summoned = false;
+      let rafId = 0;
+      let last = 0;
+
+      // One Range per visible character: the particles start from these positions.
+      function collectChars() {
+        chars = [];
+        const range = document.createRange();
+        for (const node of source.children) {
+          const text = node.textContent;
+          for (let i = 0; i < text.length; i++) {
+            if (text[i] === ' ') continue;
+            range.setStart(node.firstChild, i);
+            range.setEnd(node.firstChild, i + 1);
+            chars.push(range.cloneRange());
+          }
+        }
+      }
+
+      function place() {
+        const width = document.documentElement.clientWidth;
+        const bottom = Math.max(1, action.getBoundingClientRect().top - ART.margin);
+        const origins = chars.map((r) => r.getBoundingClientRect());
+
+        const scale = Math.min(width / (ART.width + 2 * ART.margin), bottom / (ART.height + 2 * ART.margin), ART.maxScale);
+        const ratio = Math.min(devicePixelRatio, 2);
+        const left = (width - ART.width * scale) / 2;
+        const top = bottom - ART.height * scale;
+
+        canvas.width = width * ratio;
+        canvas.height = bottom * ratio;
+        canvas.style.width = width + 'px';
+        canvas.style.height = bottom + 'px';
+        ctx.setTransform(scale * ratio, 0, 0, scale * ratio, left * ratio, top * ratio);
+
+        points.forEach((p, i) => {
+          const rect = origins[i % origins.length];
+          p.sx = (rect.left + rect.width / 2 - left) / scale;
+          p.sy = (rect.top + rect.height / 2 - top) / scale;
+        });
+      }
+
+      function draw(now) {
+        const dt = Math.max(0, Math.min(50, now - last));
+        last = now;
+        progress = reducedMotion.matches
+          ? Number(summoned)
+          : Math.max(0, Math.min(1, progress + dt / (summoned ? 1550 : -1100)));
+        source.style.opacity = body.style.opacity = closing.style.opacity = Math.max(0, 1 - progress * 4);
+        canvas.hidden = !progress;
+        if (!progress) return;
+
+        ctx.save();
+        ctx.resetTransform();
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+
+        const time = reducedMotion.matches ? 0 : now / 1000;
+        const breath = Math.sin(time * 2);
+        for (const p of points) {
+          const t = Math.max(0, Math.min(1, (progress - p.delay) / .77));
+          if (!t) continue;
+          const u = t * t * (3 - 2 * t);
+          const sweep = 4 * u * (1 - u);
+          const lift = Math.max(0, 1 - p.x / 110) ** 2;
+          const x = p.sx + (p.x - p.sx) * u + sweep * p.arc;
+          const y = p.sy + (p.y - p.sy) * u - sweep * (48 + p.arc * .55)
+            + u * (lift * 22 * Math.sin(time * 2.6) - breath * 3 * Math.max(0, 1 - p.y / 250));
+          const size = p.size * (1 + .18 * Math.sin(time * 3 + p.phase));
+          ctx.globalAlpha = Math.min(1, t * 5) * (.84 + .16 * Math.cos(time * 2 + p.phase));
+          ctx.fillStyle = p.color;
+          ctx.fillRect(x - size / 2, y - size / 2, size, size);
+        }
+        if (!reducedMotion.matches) rafId = requestAnimationFrame(draw);
+      }
+
+      function play() {
+        cancelAnimationFrame(rafId);
+        last = performance.now();
+        draw(last + 1);
+      }
+
+      function toggle() {
+        if (!ctx) {
+          ctx = canvas.getContext('2d');
+          points = elephant();
+          collectChars();
+        }
+        summoned = !summoned;
+        setAction(summoned);
+        // The faded code must not stay focusable or clickable behind the elephant.
+        source.inert = body.inert = closing.inert = summoned;
+        if (summoned) place();
+        play();
+      }
+
+      // Called after the code has been rebuilt for a new viewport.
+      function refresh() {
+        if (ctx) collectChars();
+        if (progress) {
+          place();
+          play();
+        }
+      }
+
+      reducedMotion.addEventListener('change', () => { if (ctx) play(); });
+
+      return {
+        toggle,
+        refresh,
+        get summoned() { return summoned; },
+      };
+    })();
+
+    /* ---------- Start ---------- */
+
+    pre.append(source, cursor);
+    build();
+
+    let resizeFrame = 0;
+    addEventListener('resize', () => {
+      if (!typing.done || resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        if (build()) renderAll();
+        scene.refresh();
       });
+    });
+
+    addEventListener('pointerdown', skipTyping);
+    addEventListener('keydown', skipTyping);
+    if (location.hash === '#skip' || reducedMotion.matches) {
+      finish();
+    } else {
+      setTimeout(typeNext, 400);
     }
-    let progress=0,active=false,frame,last;
-    function draw(now){
-      const dt=Math.max(0,Math.min(50,now-last));
-      last=now;
-      progress=reduced.matches?Number(active):Math.max(0,Math.min(1,progress+dt/(active?1550:-1100)));
-      source.style.opacity=tail.style.opacity=Math.max(0,1-progress*4);
-      canvas.hidden=!progress;
-      if(!progress)return;
-      ctx.save();ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();
-      const time=reduced.matches?0:now/1000;
-      const breath=Math.sin(time*2);
-      for(const p of points){
-        const t=Math.max(0,Math.min(1,(progress-p.delay)/.77));
-        if(!t)continue;
-        const u=t*t*(3-2*t),sweep=4*u*(1-u);
-        const lift=Math.max(0,1-p.x/110)**2;
-        const x=p.sx+(p.x-p.sx)*u+sweep*p.arc;
-        const y=p.sy+(p.y-p.sy)*u-sweep*(48+p.arc*.55)
-          +u*(lift*22*Math.sin(time*2.6)-breath*3*Math.max(0,1-p.y/250));
-        const size=p.size*(1+.18*Math.sin(time*3+p.phase));
-        ctx.globalAlpha=Math.min(1,t*5)*(.84+.16*Math.cos(time*2+p.phase));
-        ctx.fillStyle=p.color;
-        ctx.fillRect(x-size/2,y-size/2,size,size);
-      }
-      if(!reduced.matches)frame=requestAnimationFrame(draw);
-    }
-    function play(){cancelAnimationFrame(frame);last=performance.now();draw(last+1)}
-    scene=()=>{active=!active;renderAct(act,active);if(active)layout();play()};
-    window.addEventListener('resize',()=>{if(progress){layout();play()}});
-    reduced.addEventListener('change',play);
-  }
-  scene();
-}
-</script>
-<noscript><pre>&lt;?php
-
-declare(strict_types=1);
-
-namespace Kurnickij;
-
-use ElePHPant;
-
-/**
- * Anton Kurnickij — full-stack web developer, Germany.
- *
- * More than a decade in, PHP is still my favorite language.
- * I’ve built online shops and an insurance claims platform.
- * Even in one shop, I’d keep orders in a relational database
- * and let a search index handle the product catalog.
- * My open source work includes resumable uploads in tus-php
- * and streaming @defer responses in graphql-php.
- * I code with and without AI. I prefer Claude and GLM.';
-const edu=['Master of Science in Information Technology, Tver State University, 2015','Engineer in Information Technology, Ingenieurkammer Bremen, 2017'];
-const links=[['https://github.com/antoshigas','github.com/antoshigas'],['https://www.linkedin.com/in/antonkurnickij/','linkedin.com/in/antonkurnickij'],['mailto:akneshotna+dev@gmail.com','akneshotna+dev@gmail.com']];
-const prose=Math.min(cols,72);
-const head=cols>=56?[[['d',' * '],['m','Anton Kurnickij'],['c',' \u2014 full-stack web developer, Germany.']]]
- :[[['d',' * '],['m','Anton Kurnickij']],[['d',' * '],['c','full-stack web developer, Germany.']]];
-const lines=[
- [['k','<?php']],
- [],
- [['f','declare'],['m','(strict_types=1);']],
- [],
- [['k','namespace'],['m',' '],['t','Kurnickij'],['m',';']],
- [],
- [['k','use'],['m',' '],['t','ElePHPant'],['m',';']],
- [],
- [['d','/**']],
- ...head,
- [['d',' *']],
- ...wrap(bio,prose-3,' * ','c'),
- [['d',' *']],
- ...edu.flatMap(e=>wrap(e,cols-3,' * ','e')),
- [['d',' *']],
- ...links.map(([href,text])=>[['d',' * '],['g','@link'],['m',' '],['m',text,href]]),
- [['d',' */']],
- [['k','final'],['m',' '],['k','class'],['m',' '],['t','Anton']],
- [['m','{']],
-];
-const method=(name,type)=>cols>=52
- ?[[['m','    '],['k','public'],['m',' '],['k','function'],['m',' '],['f',name],['m','(): '],['t',type],['d','  // click']],
-   [['m','    {']],
-   [['m','        '],['k','return'],['m',' '],['k','new'],['m',' '],['t',type],['m','();']],
-   [['m','    }']]]
- :[[['m','    '],['d','// click']],
-   [['m','    '],['k','public'],['m',' '],['k','function'],['m',' '],['f',name],['m','(): '],['t',type]],
-   [['m','    {']],
-   [['m','        '],['k','return'],['m',' '],['k','new'],['m',' '],['t',type],['m','();']],
-   [['m','    }']]];
-const actOff=method('summon','ElePHPant'),actOn=method('dismiss','Code');
-const tailLines=[[['m','}']]];
-const navLinks='';
-
-const cur=document.createElement('span');cur.className='cur';
-const source=document.createElement('span');el.append(source,cur);
-let li=0,ti=0,ci=0,spanEl=null,finished=false;
-function makeTok([cls,txt,href]){
-  const s=document.createElement(href?'a':'span');
-  if(href){s.href=href;if(!href.startsWith('mailto'))s.rel='me'}
-  if(cls)s.className=cls;return s;
-}
-function step(){
-  if(finished)return;
-  if(li>=lines.length){finish();return}
-  const tokens=lines[li];
-  if(ti>=tokens.length){source.append('\n');li++;ti=0;ci=0;spanEl=null;setTimeout(step,tokens.length?70:30);return}
-  const tok=tokens[ti];
-  if(!spanEl){spanEl=makeTok(tok);source.append(spanEl)}
-  spanEl.textContent+=tok[1][ci++];
-  if(ci>=tok[1].length){ti++;ci=0;spanEl=null}
-  setTimeout(step,'cde'.includes(tok[0])?3+Math.random()*6:8+Math.random()*16);
-}
-function skip(){
-  if(finished)return;
-  source.textContent='';
-  for(const tokens of lines){for(const t of tokens){const s=makeTok(t);s.textContent=t[1];source.append(s)}source.append('\n')}
-  finish();
-}
-function finish(){
-  finished=true;
-  removeEventListener('pointerdown',skip);removeEventListener('keydown',skip);
-  cur.remove();
-  const act=document.createElement('span');act.className='act';act.tabIndex=0;act.setAttribute('role','button');
-  const tail=document.createElement('span');
-  el.append(act,'\n',tail);
-  renderAct(act,false);
-  for(const t of tailLines){for(const x of t){const s=makeTok(x);s.textContent=x[1];tail.append(s)}tail.append('\n')}
-  const nav=document.createElement('nav');
-  if(navLinks){nav.innerHTML=navLinks;el.appendChild(nav);requestAnimationFrame(()=>nav.classList.add('on'))}
-  const canvas=document.createElement('canvas');canvas.setAttribute('aria-hidden','true');canvas.hidden=true;document.body.append(canvas);
-  const go=()=>toggle(source,act,tail,canvas);
-  act.addEventListener('click',go);
-  act.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
-}
-function renderAct(act,active){
-  act.textContent='';
-  const rows=active?actOn:actOff;
-  rows.forEach((tokens,i)=>{for(const t of tokens){const s=makeTok(t);s.textContent=t[1];act.append(s)}if(i<rows.length-1)act.append('\n')});
-  act.setAttribute('aria-pressed',active);act.title=active?'Back to the code':'Summon the elephant';
-  act.setAttribute('aria-label',active?'Return to the code':'Summon the PHP elephant');
-}
-{
-  const all=[...lines,...actOff,...tailLines];
-  const maxLen=Math.max(...all.map(r=>r.reduce((n,t)=>n+t[1].length,0)));
-  const pad=1.2*parseFloat(getComputedStyle(document.body).fontSize);
-  el.style.width=Math.ceil(maxLen*colw+2*Math.max(pad,0))+'px';
-  el.style.minHeight=Math.ceil((all.length+1)*parseFloat(getComputedStyle(el).lineHeight)+2*16)+'px';
-}
-addEventListener('pointerdown',skip);addEventListener('keydown',skip);
-if(location.hash==='#now'||matchMedia('(prefers-reduced-motion: reduce)').matches)skip();else setTimeout(step,400);
-
-// Sample the outlines and the fine folds at equal distances along each curve.
-function elephant(){
-  const points=[];
-  function trace(d,color='#c084fc',size=2,spacing=2.6){
-    const path=document.createElementNS('http://www.w3.org/2000/svg','path');
-    path.setAttribute('d',d);
-    const length=path.getTotalLength();
-    for(let i=0;i<length;i+=spacing){
-      const {x,y}=path.getPointAtLength(i);
-      points.push({x,y,color,size,delay:Math.random()*.23,
-        arc:(Math.random()-.5)*230,phase:Math.random()*Math.PI*2});
-    }
-  }
-  const ice='#a5eaff',mint='#86efac',dim='#7664cf';
-  // Far legs, belly and tail
-  trace('M219 213 Q215 249 239 280 Q241 290 211 285 M354 212 Q337 240 346 274 Q348 289 286 282 Q280 276 290 264 L302 226',dim);
-  trace('M216 207 Q286 246 354 211');
-  trace('M422 82 C471 122 432 198 474 226 Q456 224 450 203',dim);
-  // Back and weight-bearing legs
-  trace('M252 47 C296 31 387 18 424 86 C455 143 409 199 421 273 Q433 296 410 296 L358 296 Q342 294 356 274 Q365 246 348 197 Q329 160 365 129');
-  trace('M141 179 Q167 215 145 277 Q126 300 154 300 L203 300 Q221 298 207 277 Q198 245 218 195');
-  for(const x of [144,355])for(let i=0;i<3;i++)
-    trace('M'+(x+i*16)+' '+(x===144?298:294)+' q5 -17 14 0',ice,1.6);
-  for(let i=1;i<=8;i++){
-    trace('M308 '+(44+i*4)+' C400 '+(5+i*10)+' '+(462-i*6)+' 105 '+(418-i*5)+' '+(194-i*6),dim,1.3,4);
-    trace('M'+(152+i*5)+' 270 q7 -30 2 -53',dim,1.2,4);
-    trace('M'+(364+i*5)+' 188 q10 40 7 82',dim,1.2,4);
-  }
-  // Forehead and upturned trunk
-  trace('M205 41 C156 12 110 44 106 108 C98 162 89 206 63 195 Q42 187 49 146 Q40 137 25 144 C8 231 88 269 126 186 L135 169',ice,2.4);
-  trace('M25 144 Q36 153 49 146',ice);
-  for(let i=1;i<=5;i++)
-    trace('M'+(25+4*i)+' 155 C'+(14+6*i)+' '+(228-i*6)+' '+(87+i*2)+' '+(260-i*9)+' '+(123-i*4)+' 157','#8497f6',1.45,3.8);
-  trace('M111 128 l13 4 M107 139 l12 4 M104 151 l9 3 M100 162 l8 3',ice,1.4);
-  trace('M126 94 Q139 84 152 94',dim);
-  trace('M131 106 Q140 96 149 106 Q140 117 131 106 M139 104 l2 4',mint,2.6,1.6);
-  trace('M148 143 Q135 172 82 164 Q122 194 155 154',mint,2.2,2);
-  trace('M139 171 Q162 193 186 166',ice);
-  // Fan of nested contours around the ear
-  trace('M174 122 C139 41 236 11 293 76 C319 109 268 189 219 196 Q187 198 181 146',ice,2.5);
-  for(let i=1;i<=7;i++)
-    trace('M'+(174+i*3)+' 105 C'+(152+i*5)+' '+(36+i*6)+' '+(244-i*2)+' '+(22+i*6)+' '+(292-i*4)+' '+(82+i*2)+' Q'+(302-i*5)+' '+(147-i*2)+' 221 '+(193-i*5)+' Q201 '+(198-i*5)+' '+(185+i*3)+' 145','#a78bfa',1.4,3.4);
-  for(const x of [198,246])
-    trace('M'+x+' 138 l6 -30 h10 q12 0 7 12 q-3 7 -19 6',mint,2.8,1.6);
-  trace('M224 126 l6 -28 M228 109 q17 -5 14 5 l-3 12',mint,2.8,1.6);
-  return points;
-}
-
-const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let scene;
-function toggle(source,act,tail,canvas){
-  if(!scene){
-    const ctx=canvas.getContext('2d');
-    const points=elephant();
-    const chars=[];
-    const range=document.createRange();
-    for(const token of source.children){
-      for(let i=0;i<token.textContent.length;i++){
-        if(token.textContent[i]===' ')continue;
-        range.setStart(token.firstChild,i);
-        range.setEnd(token.firstChild,i+1);
-        chars.push(range.cloneRange());
-      }
-    }
-    function layout(){
-      const width=document.documentElement.clientWidth;
-      const bottom=act.getBoundingClientRect().top-10;
-      const scale=Math.min(width/510,bottom/330,1.45);
-      const ratio=Math.min(devicePixelRatio,2);
-      canvas.width=width*ratio;
-      canvas.height=bottom*ratio;
-      Object.assign(canvas.style,{left:'0',top:'0',width:width+'px',height:bottom+'px'});
-      const left=(width-500*scale)/2,top=bottom-320*scale;
-      ctx.setTransform(scale*ratio,0,0,scale*ratio,left*ratio,top*ratio);
-      const origins=chars.map(r=>r.getBoundingClientRect());
-      points.forEach((p,i)=>{
-        const rect=origins[i%origins.length];
-        p.sx=(rect.left+rect.width/2-left)/scale;
-        p.sy=(rect.top+rect.height/2-top)/scale;
-      });
-    }
-    let progress=0,active=false,frame,last;
-    function draw(now){
-      const dt=Math.max(0,Math.min(50,now-last));
-      last=now;
-      progress=reduced.matches?Number(active):Math.max(0,Math.min(1,progress+dt/(active?1550:-1100)));
-      source.style.opacity=tail.style.opacity=Math.max(0,1-progress*4);
-      canvas.hidden=!progress;
-      if(!progress)return;
-      ctx.save();ctx.resetTransform();ctx.clearRect(0,0,canvas.width,canvas.height);ctx.restore();
-      const time=reduced.matches?0:now/1000;
-      const breath=Math.sin(time*2);
-      for(const p of points){
-        const t=Math.max(0,Math.min(1,(progress-p.delay)/.77));
-        if(!t)continue;
-        const u=t*t*(3-2*t),sweep=4*u*(1-u);
-        const lift=Math.max(0,1-p.x/110)**2;
-        const x=p.sx+(p.x-p.sx)*u+sweep*p.arc;
-        const y=p.sy+(p.y-p.sy)*u-sweep*(48+p.arc*.55)
-          +u*(lift*22*Math.sin(time*2.6)-breath*3*Math.max(0,1-p.y/250));
-        const size=p.size*(1+.18*Math.sin(time*3+p.phase));
-        ctx.globalAlpha=Math.min(1,t*5)*(.84+.16*Math.cos(time*2+p.phase));
-        ctx.fillStyle=p.color;
-        ctx.fillRect(x-size/2,y-size/2,size,size);
-      }
-      if(!reduced.matches)frame=requestAnimationFrame(draw);
-    }
-    function play(){cancelAnimationFrame(frame);last=performance.now();draw(last+1)}
-    scene=()=>{active=!active;renderAct(act,active);if(active)layout();play()};
-    window.addEventListener('resize',()=>{if(progress){layout();play()}});
-    reduced.addEventListener('change',play);
-  }
-  scene();
-}
-</script>
-<noscript><pre>&lt;?php
-
-declare(strict_types=1);
-
-namespace Kurnickij;
-
-use ElePHPant;
-
-/**
- * Anton Kurnickij — full-stack web developer, Germany.
- *
- * I’ve been writing PHP since university. It’s still my favorite.
- * I work with mainstream tech and enjoy the less common stuff too.
- * I’ve built online shops with both SQL and NoSQL databases.
- * I shipped a Vue app as a PWA, wrapped it with Capacitor
- * and wrote a little Kotlin for Android. I’ve contributed to
- * resumable uploads in tus-php and @defer streaming in graphql-php.
- * I code with AI and without it; Claude and GLM are my picks.
- *
- * Master of Science in Information Technology, Tver State University, 2015
- * Engineer in Information Technology, Ingenieurkammer Bremen, 2017
- *
- * @link <a href="https://github.com/antoshigas">github.com/antoshigas</a>
- * @link <a href="https://www.linkedin.com/in/antonkurnickij/">linkedin.com/in/antonkurnickij</a>
- * @link <a href="mailto:akneshotna+dev@gmail.com">akneshotna+dev@gmail.com</a>
- */
-final class Anton
-{
-    public function summon(): ElePHPant
-    {
-        return new ElePHPant();
-    }
-}</pre></noscript>
+  </script>
 </body>
 </html>
