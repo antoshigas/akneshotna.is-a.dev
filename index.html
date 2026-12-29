@@ -100,9 +100,9 @@
     }
 
     a:focus-visible,
-    .action:focus-visible {
+    .terminal:focus-visible {
       outline: 1px solid #c084fc;
-      outline-offset: 3px;
+      outline-offset: -3px;
     }
 
     .cursor {
@@ -116,9 +116,20 @@
 
     @keyframes blink { 50% { opacity: 0; } }
 
-    /* The clickable method signature */
-    .action {
-      display: inline-block;
+    /* The terminal dock: one command line, the whole row is the button */
+    .terminal {
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      margin: 0;
+      padding: .6em max(1.2rem, env(safe-area-inset-right)) .6em max(1.2rem, env(safe-area-inset-left));
+      border: 0;
+      border-top: 1px solid #1c2540;
+      background: none;
+      color: #e2e8f0;
+      font: inherit;
+      text-align: left;
+      white-space: pre;
       cursor: pointer;
       -webkit-tap-highlight-color: transparent;
       -webkit-touch-callout: none;
@@ -126,21 +137,22 @@
       user-select: none;
     }
 
-    .action .fn {
-      color: #a78bfa;
-      border-bottom: 1px dashed #a78bfa;
+    .terminal:disabled {
+      cursor: default;
     }
 
-    .action:active .fn,
-    .action:focus-visible .fn {
-      color: #e9d5ff;
-      border-color: #e9d5ff;
+    .prompt {
+      color: #86efac;
+    }
+
+    .terminal:active:enabled .prompt,
+    .terminal:focus-visible .prompt {
+      color: #c084fc;
     }
 
     @media (hover: hover) {
-      .action:hover .fn {
-        color: #e9d5ff;
-        border-color: #e9d5ff;
+      .terminal:hover:enabled .prompt {
+        color: #c084fc;
       }
     }
 
@@ -161,6 +173,7 @@
     <div class="editor">
       <div class="tabs"><span class="tab">src/Anton.php</span></div>
       <pre id="code"></pre>
+      <button class="terminal" type="button" id="terminal" disabled><span class="prompt">❯</span> <span id="command"></span></button>
       <div class="status"><span>PHP</span><span>UTF-8</span><span>LF</span><span id="position"></span><span>main</span></div>
     </div>
     <noscript><p>Anton Kurnickij — full-stack web developer, Germany.
@@ -189,7 +202,6 @@
 
     const MAX_COLUMNS = 80;
     const PROSE_COLUMNS = 72;
-    const ONE_LINE_SIGNATURE_COLUMNS = 52;
 
     /* ---------- Tokens and lines ---------- */
 
@@ -245,43 +257,31 @@
         [frame(' */')],
         [kw('final'), plain(' '), kw('class'), plain(' '), type('Anton')],
         [plain('{')],
+        [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', 'summon'), plain('(): '), type('ElePHPant')],
+        [plain('    {')],
+        [plain('        '), kw('return'), plain(' '), kw('new'), plain(' '), type('ElePHPant'), plain('();')],
+        [plain('    }')],
       ];
-    }
-
-    // The signature is the clickable part; the body and the closing brace stay plain text.
-    function methodLines(name, returnType, columns) {
-      const signature = [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '),
-        token('fn', name), plain('(): '), type(returnType)];
-      const hint = frame('// click');
-      return {
-        signature: columns >= ONE_LINE_SIGNATURE_COLUMNS
-          ? [[...signature, plain('  '), hint]]
-          : [[plain('    '), hint], signature],
-        body: [
-          [plain('    {')],
-          [plain('        '), kw('return'), plain(' '), kw('new'), plain(' '), type(returnType), plain('();')],
-          [plain('    }')],
-        ],
-      };
     }
 
     const CLOSING_LINES = [[plain('}')]];
 
+    // The terminal: running the class summons the elephant, clearing brings the code back.
+    const RUN_COMMAND = [[plain("php -r '(new "), type('Kurnickij\\Anton'), plain(')->'), token('fn', 'summon'), plain("();'")]];
+    const CLEAR_COMMAND = [[plain('clear')]];
+
     /* ---------- Elements ---------- */
 
     const pre = document.getElementById('code');
+    const terminal = document.getElementById('terminal');
+    const command = document.getElementById('command');
     const position = document.getElementById('position');
     const source = document.createElement('span');
     const cursor = document.createElement('span');
-    const action = document.createElement('span');
-    const body = document.createElement('span');
     const closing = document.createElement('span');
     const canvas = document.createElement('canvas');
 
     cursor.className = 'cursor';
-    action.className = 'action';
-    action.tabIndex = 0;
-    action.setAttribute('role', 'button');
     canvas.className = 'elephant';
     canvas.setAttribute('aria-hidden', 'true');
     canvas.hidden = true;
@@ -307,7 +307,7 @@
 
     /* ---------- Layout ---------- */
 
-    const layout = { columns: 0, lines: [], summon: null, dismiss: null };
+    const layout = { columns: 0, lines: [] };
 
     function measureColumnWidth() {
       const probe = document.createElement('span');
@@ -334,10 +334,8 @@
       if (columns === layout.columns) return false;
       layout.columns = columns;
       layout.lines = codeLines(columns);
-      layout.summon = methodLines('summon', 'ElePHPant', columns);
-      layout.dismiss = methodLines('dismiss', 'Code', columns);
 
-      const all = [...layout.lines, ...layout.summon.signature, ...layout.summon.body, ...CLOSING_LINES];
+      const all = [...layout.lines, ...CLOSING_LINES];
       const longest = Math.max(...all.map((line) => line.reduce((n, t) => n + t.text.length, 0)));
       const style = getComputedStyle(pre);
       const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
@@ -350,15 +348,14 @@
 
     /* ---------- Typing ---------- */
 
-    // Everything is typed in order: the class, the method signature, its body
-    // and the closing brace. The signature keeps its own container because it
-    // becomes the button; the newline after it lives between the containers.
+    // Everything is typed in order: the class, the closing brace and then the
+    // command in the terminal. The brace has its own container so the cursor
+    // can rest after it; the command is typed into the terminal button.
     function segments() {
       return [
-        { container: source, lines: layout.lines, newline: true },
-        { container: action, lines: layout.summon.signature, newline: false },
-        { container: body, lines: layout.summon.body, newline: true },
-        { container: closing, lines: CLOSING_LINES, newline: false },
+        { container: source, lines: layout.lines, newline: true, caret: true },
+        { container: closing, lines: CLOSING_LINES, newline: false, caret: true },
+        { container: command, lines: RUN_COMMAND, newline: false, caret: false },
       ];
     }
 
@@ -374,7 +371,7 @@
       const parts = segments();
       if (typing.segment >= parts.length) return finish();
 
-      const { container, lines, newline } = parts[typing.segment];
+      const { container, lines, newline, caret } = parts[typing.segment];
       if (typing.line === 0 && typing.token === 0 && typing.char === 0) container.after(cursor);
 
       if (typing.line >= lines.length) {
@@ -404,7 +401,7 @@
       typing.element.textContent += t.text[typing.char];
       typing.char += 1;
       typing.column += 1;
-      showPosition(parts.slice(0, typing.segment).reduce((n, part) => n + part.lines.length, 0) + typing.line + 1, typing.column);
+      if (caret) showPosition(parts.slice(0, typing.segment).reduce((n, part) => n + part.lines.length, 0) + typing.line + 1, typing.column);
       if (typing.char >= t.text.length) {
         typing.token += 1;
         typing.char = 0;
@@ -433,9 +430,13 @@
       // so the first tap starts the animation at once.
       requestAnimationFrame(() => setTimeout(scene.prepare, 0));
 
-      action.addEventListener('click', scene.toggle);
-      action.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter' || event.key === ' ') {
+      // A tap that only skipped the typing must not run the command as well.
+      setTimeout(() => { terminal.disabled = false; }, 300);
+      terminal.addEventListener('click', scene.toggle);
+      addEventListener('keydown', (event) => {
+        if (terminal.disabled || event.target instanceof HTMLAnchorElement) return;
+        const interrupt = event.key === 'Escape' || (event.key === 'c' && event.ctrlKey);
+        if (event.key === 'Enter' || (interrupt && scene.summoned)) {
           event.preventDefault();
           scene.toggle();
         }
@@ -445,26 +446,19 @@
     function renderAll() {
       render(source, layout.lines);
       source.append('\n');
-      setAction(scene.summoned);
       render(closing, CLOSING_LINES);
-      closing.after(cursor);
-      showPosition(lineCount(), 2);
-    }
-
-    function lineCount() {
-      return segments().reduce((n, part) => n + part.lines.length, 0);
+      setCommand(scene.summoned);
+      showPosition(layout.lines.length + CLOSING_LINES.length, 2);
     }
 
     function showPosition(line, column) {
       position.textContent = line + ':' + column;
     }
 
-    function setAction(summoned) {
-      const method = summoned ? layout.dismiss : layout.summon;
-      render(action, method.signature);
-      render(body, method.body);
-      body.append('\n');
-      action.setAttribute('aria-label', summoned ? 'Dismiss the elephant' : 'Summon the PHP elephant');
+    function setCommand(summoned) {
+      render(command, summoned ? CLEAR_COMMAND : RUN_COMMAND);
+      command.after(cursor);
+      terminal.setAttribute('aria-label', summoned ? 'Clear the terminal and show the code' : 'Run the command and summon the elephant');
     }
 
     /* ---------- The elephant ---------- */
@@ -577,7 +571,7 @@
 
       function place() {
         const width = document.documentElement.clientWidth;
-        const bottom = Math.max(1, action.getBoundingClientRect().top - ART.lift);
+        const bottom = Math.max(1, pre.getBoundingClientRect().bottom - ART.lift);
 
         const scale = Math.min(width / (ART.width + 2 * ART.margin), bottom / (ART.height + 2 * ART.margin), ART.maxScale);
         const ratio = Math.min(devicePixelRatio, 2);
@@ -603,7 +597,7 @@
         progress = reducedMotion.matches
           ? Number(summoned)
           : Math.max(0, Math.min(1, progress + dt / (summoned ? 1550 : -1100)));
-        source.style.opacity = body.style.opacity = closing.style.opacity = cursor.style.opacity = Math.max(0, 1 - progress * 4);
+        source.style.opacity = closing.style.opacity = Math.max(0, 1 - progress * 4);
         canvas.hidden = !progress;
         if (!progress) return;
 
@@ -640,9 +634,9 @@
       function toggle() {
         prepare();
         summoned = !summoned;
-        setAction(summoned);
+        setCommand(summoned);
         // The faded code must not stay focusable or clickable behind the elephant.
-        source.inert = body.inert = closing.inert = summoned;
+        source.inert = closing.inert = summoned;
         if (summoned) place();
         play();
       }
@@ -668,7 +662,7 @@
 
     /* ---------- Start ---------- */
 
-    pre.append(source, cursor, action, '\n', body, closing);
+    pre.append(source, cursor, closing);
     build();
 
     let resizeFrame = 0;
