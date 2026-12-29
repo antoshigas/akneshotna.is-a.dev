@@ -187,9 +187,10 @@
       }
     }
 
-    /* The command may wrap on the narrowest phones instead of overflowing */
+    /* On the narrowest phones the command wraps, only at its break opportunity */
     @media (max-width: 420px) {
       .terminal { white-space: pre-wrap; }
+      .terminal span { white-space: pre; }
     }
 
     .elephant {
@@ -245,6 +246,8 @@
     const kw = (text) => token('keyword', text);
     const type = (text) => token('type', text);
     const plain = (text) => token('plain', text);
+    // A break opportunity: on narrow screens the command wraps before the arrow.
+    const softBreak = () => ({ cls: 'break', text: '' });
     const frame = (text) => token('frame', text);
     const docLine = (cls, text) => [frame(' * '), token(cls, text)];
 
@@ -289,9 +292,9 @@
         [frame(' */')],
         [kw('final'), plain(' '), kw('class'), plain(' '), type('Anton')],
         [plain('{')],
-        [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', 'summon'), plain('(): '), kw('void')],
+        [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', 'summon'), plain('(): '), type('ElePHPant')],
         [plain('    {')],
-        [plain('        '), kw('new'), plain(' '), type('ElePHPant'), plain('()->'), token('fn', 'draw'), plain('();')],
+        [plain('        '), kw('return'), plain(' '), kw('new'), plain(' '), type('ElePHPant'), plain('();')],
         [plain('    }')],
       ];
     }
@@ -320,22 +323,23 @@
         [frame(' *')],
         [frame(' * '), token('tag', '@link'), plain(' '), token('plain', repository, REPOSITORY.href)],
         [frame(' */')],
-        [kw('final'), plain(' '), kw('class'), plain(' '), type('ElePHPant')],
+        [kw('final'), plain(' '), kw('class'), plain(' '), type('ElePHPant'), plain(' '), kw('implements'), plain(' '), type('\\Stringable')],
         [plain('{')],
-        [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', 'draw'), plain('(')],
-        [plain('        '), type('Canvas'), plain(' $canvas = '), kw('new'), plain(' '), type('Canvas'), plain('(),')],
-        [plain('    ): '), kw('void'), plain(' {')],
+        [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', '__toString'), plain('(): '), kw('string')],
+        [plain('    {')],
+        [plain('        $canvas = '), kw('new'), plain(' '), type('Canvas'), plain('();')],
         [plain('        '), kw('foreach'), plain(' ($this->'), token('fn', 'outline'), plain('() '), kw('as'), plain(' $dot) {')],
         [plain('            $canvas->'), token('fn', 'plot'), plain('($dot);')],
         [plain('        }')],
+        [plain('        '), kw('return'), plain(' ('), kw('string'), plain(') $canvas;')],
         [plain('    }')],
       ];
     }
 
     const CLOSING_LINES = [[plain('}')]];
 
-    // The terminal: running the class summons the elephant, clearing brings the code back.
-    const RUN_COMMAND = [[plain("php -r '"), kw('new'), plain(' '), type('Kurnickij\\Anton'), plain('()->'), token('fn', 'summon'), plain("();'")]];
+    // The terminal: printing the elephant summons it, clearing brings the code back.
+    const RUN_COMMAND = [[plain("php -r '"), kw('echo'), plain(' '), kw('new'), plain(' '), type('Kurnickij\\Anton'), plain('()'), softBreak(), plain('->'), token('fn', 'summon'), plain("();'")]];
     const CLEAR_COMMAND = [[plain('clear')]];
 
     /* ---------- Elements ---------- */
@@ -356,6 +360,7 @@
     canvas.hidden = true;
 
     function tokenElement({ cls, text, href }) {
+      if (cls === 'break') return document.createElement('wbr');
       const el = document.createElement(href ? 'a' : 'span');
       if (href) {
         el.href = href;
@@ -474,10 +479,12 @@
         typing.element = tokenElement({ cls: t.cls, href: t.href });
         container.append(typing.element);
       }
-      typing.element.textContent += t.text[typing.char];
-      typing.char += 1;
-      typing.column += 1;
-      if (caret) showPosition(parts.slice(0, typing.segment).reduce((n, part) => n + part.lines.length, 0) + typing.line + 1, typing.column);
+      if (t.text) {
+        typing.element.textContent += t.text[typing.char];
+        typing.char += 1;
+        typing.column += 1;
+        if (caret) showPosition(parts.slice(0, typing.segment).reduce((n, part) => n + part.lines.length, 0) + typing.line + 1, typing.column);
+      }
       if (typing.char >= t.text.length) {
         typing.token += 1;
         typing.char = 0;
