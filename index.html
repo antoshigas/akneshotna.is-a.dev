@@ -59,15 +59,35 @@
     }
 
     .tab {
+      margin: 0 0 -1px;
       padding: .6em 0 .5em;
-      margin-bottom: -1px;
+      border: 0;
       border-bottom: 1px solid transparent;
+      background: none;
       color: #64748b;
+      font: inherit;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .tab.active {
+    .tab:disabled {
+      cursor: default;
+    }
+
+    .tab[aria-selected="true"] {
       border-bottom-color: #c084fc;
       color: #9fb0c8;
+    }
+
+    .tab:focus-visible {
+      outline: 1px solid #c084fc;
+      outline-offset: -1px;
+    }
+
+    @media (hover: hover) {
+      .tab:hover:enabled {
+        color: #9fb0c8;
+      }
     }
 
     .status {
@@ -187,7 +207,10 @@
 <body>
   <main>
     <div class="editor">
-      <div class="tabs"><span class="tab active">src/Anton.php</span><span class="tab">src/ElePHPant.php</span></div>
+      <div class="tabs" role="tablist">
+        <button class="tab" type="button" role="tab" aria-selected="true" data-file="anton" disabled>src/Anton.php</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-file="elephpant" disabled>src/ElePHPant.php</button>
+      </div>
       <pre id="code"></pre>
       <button class="terminal" type="button" id="terminal" disabled><span class="prompt">❯</span> <span id="command"></span></button>
       <div class="status"><span>PHP</span><span>UTF-8</span><span>LF</span><span id="position"></span><span>main</span></div>
@@ -256,8 +279,6 @@
         [],
         [kw('namespace'), plain(' '), type('Kurnickij'), plain(';')],
         [],
-        [kw('use'), plain(' '), type('ElePHPant'), plain(';')],
-        [],
         [frame('/**')],
         ...headerLines(columns),
         [frame(' *')],
@@ -274,6 +295,36 @@
       ];
     }
 
+    // The second file: how the page is made, in the same form.
+    const COLOPHON = 'One HTML file: no frameworks, no build step, no cookies, no tracking.';
+    const REPOSITORY = { href: 'https://github.com/antoshigas/akneshotna.is-a.dev', text: 'github.com/antoshigas/akneshotna.is-a.dev' };
+
+    function colophonLines(columns, particles) {
+      const prose = Math.min(columns, PROSE_COLUMNS) - 3;
+      const count = particles.toLocaleString('en-US');
+      // On narrow screens the repository link drops its host so the line does not overflow.
+      const repository = ' * @link '.length + REPOSITORY.text.length <= columns ? REPOSITORY.text : REPOSITORY.text.replace('github.com/', '');
+      return [
+        [kw('<?php')],
+        [],
+        [token('fn', 'declare'), plain('(strict_types=1);')],
+        [],
+        [kw('namespace'), plain(' '), type('Kurnickij'), plain(';')],
+        [],
+        [frame('/**')],
+        docLine('doc', 'The elephant behind the terminal.'),
+        [frame(' *')],
+        ...wrap(count + ' particles sampled along SVG paths and drawn on a canvas.', prose).map((line) => docLine('doc', line)),
+        ...wrap(COLOPHON, prose).map((line) => docLine('doc', line)),
+        [frame(' *')],
+        [frame(' * '), token('tag', '@link'), plain(' '), token('plain', repository, REPOSITORY.href)],
+        [frame(' */')],
+        [kw('final'), plain(' '), kw('class'), plain(' '), type('ElePHPant')],
+        [plain('{')],
+        [plain('    '), kw('public'), plain(' '), kw('const'), plain(' '), token('fn', 'PARTICLES'), plain(' = ' + particles + ';')],
+      ];
+    }
+
     const CLOSING_LINES = [[plain('}')]];
 
     // The terminal: running the class summons the elephant, clearing brings the code back.
@@ -283,6 +334,7 @@
     /* ---------- Elements ---------- */
 
     const pre = document.getElementById('code');
+    const tabs = [...document.querySelectorAll('.tab')];
     const terminal = document.getElementById('terminal');
     const command = document.getElementById('command');
     const position = document.getElementById('position');
@@ -317,7 +369,11 @@
 
     /* ---------- Layout ---------- */
 
-    const layout = { columns: 0, lines: [] };
+    const layout = { columns: 0, file: 'anton', lines: [] };
+
+    function fileLines(name, columns) {
+      return name === 'anton' ? codeLines(columns) : colophonLines(columns, scene.particles());
+    }
 
     function measureColumnWidth() {
       const probe = document.createElement('span');
@@ -343,9 +399,10 @@
       const columns = fittingColumns();
       if (columns === layout.columns) return false;
       layout.columns = columns;
-      layout.lines = codeLines(columns);
+      layout.lines = fileLines(layout.file, columns);
 
-      const all = [...layout.lines, ...CLOSING_LINES];
+      // The box is sized for Anton.php, the longer of the two files.
+      const all = [...(layout.file === 'anton' ? layout.lines : codeLines(columns)), ...CLOSING_LINES];
       const longest = Math.max(...all.map((line) => line.reduce((n, t) => n + t.text.length, 0)));
       const style = getComputedStyle(pre);
       const paddingX = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight);
@@ -440,8 +497,21 @@
       // so the first tap starts the animation at once.
       requestAnimationFrame(() => setTimeout(scene.prepare, 0));
 
-      // A tap that only skipped the typing must not run the command as well.
-      setTimeout(() => { terminal.disabled = false; }, 300);
+      // A tap that only skipped the typing must not run the command or switch files as well.
+      setTimeout(() => { terminal.disabled = false; tabs.forEach((tab) => { tab.disabled = false; }); }, 300);
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', (event) => {
+          if (event.detail) tab.blur();
+          openFile(tab.dataset.file);
+        });
+        tab.addEventListener('keydown', (event) => {
+          if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+          event.preventDefault();
+          const next = tabs[(tabs.indexOf(tab) + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+          next.focus();
+          openFile(next.dataset.file);
+        });
+      });
       terminal.addEventListener('click', (event) => {
         // A pointer click leaves no focus ring behind; keyboard focus stays visible.
         if (event.detail) terminal.blur();
@@ -463,6 +533,17 @@
       render(closing, CLOSING_LINES);
       setCommand(scene.summoned);
       showPosition(layout.lines.length + CLOSING_LINES.length, 2);
+    }
+
+    // Switching files is instant, as in an editor. A summoned elephant is dismissed first.
+    function openFile(name) {
+      if (name === layout.file) return;
+      if (scene.summoned) scene.toggle();
+      layout.file = name;
+      layout.lines = fileLines(name, layout.columns);
+      tabs.forEach((tab) => tab.setAttribute('aria-selected', String(tab.dataset.file === name)));
+      renderAll();
+      scene.refresh();
     }
 
     function showPosition(line, column) {
@@ -671,6 +752,7 @@
         prepare,
         toggle,
         refresh,
+        particles() { prepare(); return points.length; },
         get summoned() { return summoned; },
       };
     })();
