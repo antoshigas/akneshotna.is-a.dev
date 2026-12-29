@@ -23,7 +23,8 @@
   a:hover,a:focus-visible{color:#c084fc;text-decoration-color:#c084fc;outline:none}
   .cur{display:inline-block;width:.55em;height:1.15em;background:#e2e8f0;vertical-align:-.2em;animation:b 1s steps(1) infinite}
   @keyframes b{50%{opacity:0}}
-  .act{cursor:pointer;display:inline-block;transition:opacity .3s}
+  .act{cursor:pointer;display:inline-block;transition:opacity .3s;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+  .act:active .f{color:#e9d5ff;border-color:#e9d5ff}
   .act .f{color:#a78bfa;border-bottom:1px dashed #a78bfa}
   .act:hover .f,.act:focus-visible .f{color:#e9d5ff;border-color:#e9d5ff}
   .act:focus-visible{outline:1px solid #c084fc;outline-offset:3px}
