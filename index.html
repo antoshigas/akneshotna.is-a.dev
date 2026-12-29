@@ -466,7 +466,8 @@
 
     /* ---------- Code to particles and back ---------- */
 
-    const ART = { width: 500, height: 320, margin: 10, maxScale: 1.45 };
+    // lift: how far the elephant's feet stay above the method line.
+    const ART = { width: 500, height: 320, margin: 10, lift: 36, maxScale: 1.45 };
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
     const scene = (() => {
@@ -504,7 +505,7 @@
 
       function place() {
         const width = document.documentElement.clientWidth;
-        const bottom = Math.max(1, action.getBoundingClientRect().top - ART.margin);
+        const bottom = Math.max(1, action.getBoundingClientRect().top - ART.lift);
 
         const scale = Math.min(width / (ART.width + 2 * ART.margin), bottom / (ART.height + 2 * ART.margin), ART.maxScale);
         const ratio = Math.min(devicePixelRatio, 2);
