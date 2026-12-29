@@ -31,10 +31,43 @@
       place-items: center;
     }
 
+    /* A bare editor window: one tab above the code, a status line below it */
+    .editor {
+      display: grid;
+      max-width: 100%;
+    }
+
+    .tabs,
+    .status {
+      display: flex;
+      gap: 1.6em;
+      padding: 0 max(1.2rem, env(safe-area-inset-right)) 0 max(1.2rem, env(safe-area-inset-left));
+      color: #64748b;
+      font-size: .85em;
+      white-space: nowrap;
+    }
+
+    .tabs {
+      border-bottom: 1px solid #1c2540;
+    }
+
+    .tab {
+      padding: .6em 0 .5em;
+      border-bottom: 1px solid #c084fc;
+      margin-bottom: -1px;
+      color: #9fb0c8;
+    }
+
+    .status {
+      padding-top: .5em;
+      padding-bottom: .6em;
+      border-top: 1px solid #1c2540;
+    }
+
     pre {
       font: inherit; /* the browser default is pre { font-family: monospace } */
       margin: 0;
-      padding: 1rem max(1.2rem, env(safe-area-inset-right)) 1rem max(1.2rem, env(safe-area-inset-left));
+      padding: .7rem max(1.2rem, env(safe-area-inset-right)) .7rem max(1.2rem, env(safe-area-inset-left));
       box-sizing: border-box;
       max-width: 100%;
       overflow-x: auto;
@@ -125,7 +158,11 @@
 </head>
 <body>
   <main>
-    <pre id="code"></pre>
+    <div class="editor">
+      <div class="tabs"><span class="tab">src/Anton.php</span></div>
+      <pre id="code"></pre>
+      <div class="status"><span>PHP</span><span>UTF-8</span><span>LF</span><span id="position"></span><span>main</span></div>
+    </div>
     <noscript><p>Anton Kurnickij — full-stack web developer, Germany.
 <a href="https://github.com/antoshigas">GitHub</a> · <a href="https://www.linkedin.com/in/antonkurnickij/">LinkedIn</a> · <a href="mailto:akneshotna+dev@gmail.com">E-mail</a></p></noscript>
   </main>
@@ -233,6 +270,7 @@
     /* ---------- Elements ---------- */
 
     const pre = document.getElementById('code');
+    const position = document.getElementById('position');
     const source = document.createElement('span');
     const cursor = document.createElement('span');
     const action = document.createElement('span');
@@ -306,7 +344,7 @@
       const paddingY = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
       // One extra column keeps the cursor inside the box on the longest line.
       pre.style.width = Math.ceil((longest + 1) * measureColumnWidth() + paddingX) + 'px';
-      pre.style.minHeight = Math.ceil((all.length + 1) * parseFloat(style.lineHeight) + paddingY) + 'px';
+      pre.style.minHeight = Math.ceil(all.length * parseFloat(style.lineHeight) + paddingY) + 'px';
       return true;
     }
 
@@ -320,11 +358,11 @@
         { container: source, lines: layout.lines, newline: true },
         { container: action, lines: layout.summon.signature, newline: false },
         { container: body, lines: layout.summon.body, newline: true },
-        { container: closing, lines: CLOSING_LINES, newline: true },
+        { container: closing, lines: CLOSING_LINES, newline: false },
       ];
     }
 
-    const typing = { segment: 0, line: 0, token: 0, char: 0, element: null, done: false };
+    const typing = { segment: 0, line: 0, token: 0, char: 0, column: 1, element: null, done: false };
 
     function delay(cls) {
       const comment = cls === 'doc' || cls === 'meta' || cls === 'frame';
@@ -352,6 +390,7 @@
         typing.line += 1;
         typing.token = 0;
         typing.char = 0;
+        typing.column = 1;
         typing.element = null;
         setTimeout(typeNext, tokens.length ? 70 : 30);
         return;
@@ -364,6 +403,8 @@
       }
       typing.element.textContent += t.text[typing.char];
       typing.char += 1;
+      typing.column += 1;
+      showPosition(parts.slice(0, typing.segment).reduce((n, part) => n + part.lines.length, 0) + typing.line + 1, typing.column);
       if (typing.char >= t.text.length) {
         typing.token += 1;
         typing.char = 0;
@@ -385,7 +426,6 @@
       typing.done = true;
       removeEventListener('pointerdown', skipTyping);
       removeEventListener('keydown', skipTyping);
-      cursor.remove();
 
       renderAll();
       document.body.append(canvas);
@@ -407,7 +447,16 @@
       source.append('\n');
       setAction(scene.summoned);
       render(closing, CLOSING_LINES);
-      closing.append('\n');
+      closing.after(cursor);
+      showPosition(lineCount(), 2);
+    }
+
+    function lineCount() {
+      return segments().reduce((n, part) => n + part.lines.length, 0);
+    }
+
+    function showPosition(line, column) {
+      position.textContent = line + ':' + column;
     }
 
     function setAction(summoned) {
@@ -554,7 +603,7 @@
         progress = reducedMotion.matches
           ? Number(summoned)
           : Math.max(0, Math.min(1, progress + dt / (summoned ? 1550 : -1100)));
-        source.style.opacity = body.style.opacity = closing.style.opacity = Math.max(0, 1 - progress * 4);
+        source.style.opacity = body.style.opacity = closing.style.opacity = cursor.style.opacity = Math.max(0, 1 - progress * 4);
         canvas.hidden = !progress;
         if (!progress) return;
 
