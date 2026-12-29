@@ -536,8 +536,7 @@
 
     /* ---------- Code to particles and back ---------- */
 
-    // lift: how far the elephant's feet stay above the method line.
-    const ART = { width: 500, height: 320, margin: 10, lift: 36, maxScale: 1.45 };
+    const ART = { width: 500, height: 320, margin: 10, maxScale: 1.45 };
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
     const scene = (() => {
@@ -573,14 +572,16 @@
         measureChars();
       }
 
+      // The elephant is centred in the code area; the canvas covers the page down to its bottom edge.
       function place() {
         const width = document.documentElement.clientWidth;
-        const bottom = Math.max(1, pre.getBoundingClientRect().bottom - ART.lift);
+        const area = pre.getBoundingClientRect();
+        const bottom = Math.max(1, area.bottom);
 
-        const scale = Math.min(width / (ART.width + 2 * ART.margin), bottom / (ART.height + 2 * ART.margin), ART.maxScale);
+        const scale = Math.min(area.width / (ART.width + 2 * ART.margin), area.height / (ART.height + 2 * ART.margin), ART.maxScale);
         const ratio = Math.min(devicePixelRatio, 2);
-        const left = (width - ART.width * scale) / 2;
-        const top = bottom - ART.height * scale;
+        const left = area.left + (area.width - ART.width * scale) / 2;
+        const top = area.top + (area.height - ART.height * scale) / 2;
 
         canvas.width = width * ratio;
         canvas.height = bottom * ratio;
