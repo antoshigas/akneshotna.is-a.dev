@@ -227,7 +227,8 @@
     const NAME = 'Anton Kurnickij';
     const ROLE = 'full-stack web developer, Germany.';
     const BIO = 'Builds web apps, APIs and mobile apps: PHP and Laravel on the back end, '
-      + 'TypeScript and Vue on the front end, Kotlin on mobile. PHP since university. '
+      + 'TypeScript and Vue on the front end, Kotlin on mobile. Master of Science and '
+      + 'Engineer in Information Technology, PHP since university. '
       + 'Codes with and without AI, prefers Claude and GLM.';
     const LINKS = [
       { href: 'https://github.com/antoshigas', text: 'github.com/antoshigas' },
@@ -321,7 +322,12 @@
         [frame(' */')],
         [kw('final'), plain(' '), kw('class'), plain(' '), type('ElePHPant')],
         [plain('{')],
-        [plain('    '), kw('public'), plain(' '), kw('const'), plain(' '), token('fn', 'PARTICLES'), plain(' = ' + particles + ';')],
+        [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', 'draw'), plain('('), type('Canvas'), plain(' $to): '), kw('void')],
+        [plain('    {')],
+        [plain('        '), kw('foreach'), plain(' ($this->'), token('fn', 'outline'), plain('() '), kw('as'), plain(' $dot) {')],
+        [plain('            $to->'), token('fn', 'plot'), plain('($dot);')],
+        [plain('        }')],
+        [plain('    }')],
       ];
     }
 
