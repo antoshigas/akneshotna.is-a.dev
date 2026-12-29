@@ -60,8 +60,13 @@
 
     .tab {
       padding: .6em 0 .5em;
-      border-bottom: 1px solid #c084fc;
       margin-bottom: -1px;
+      border-bottom: 1px solid transparent;
+      color: #64748b;
+    }
+
+    .tab.active {
+      border-bottom-color: #c084fc;
       color: #9fb0c8;
     }
 
@@ -182,7 +187,7 @@
 <body>
   <main>
     <div class="editor">
-      <div class="tabs"><span class="tab">src/Anton.php</span></div>
+      <div class="tabs"><span class="tab active">src/Anton.php</span><span class="tab">src/ElePHPant.php</span></div>
       <pre id="code"></pre>
       <button class="terminal" type="button" id="terminal" disabled><span class="prompt">❯</span> <span id="command"></span></button>
       <div class="status"><span>PHP</span><span>UTF-8</span><span>LF</span><span id="position"></span><span>main</span></div>
@@ -237,9 +242,9 @@
     function headerLines(columns) {
       const summary = ' \u2014 ' + ROLE;
       if (columns >= 3 + NAME.length + summary.length) {
-        return [[frame(' * '), plain(NAME), token('doc', summary)]];
+        return [[frame(' * '), token('doc', NAME + summary)]];
       }
-      return [[frame(' * '), plain(NAME)], docLine('doc', ROLE)];
+      return [docLine('doc', NAME), docLine('doc', ROLE)];
     }
 
     function codeLines(columns) {
