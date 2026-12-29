@@ -436,7 +436,11 @@
 
       // A tap that only skipped the typing must not run the command as well.
       setTimeout(() => { terminal.disabled = false; }, 300);
-      terminal.addEventListener('click', scene.toggle);
+      terminal.addEventListener('click', (event) => {
+        // A pointer click leaves no focus ring behind; keyboard focus stays visible.
+        if (event.detail) terminal.blur();
+        scene.toggle();
+      });
       addEventListener('keydown', (event) => {
         if (terminal.disabled || event.target instanceof HTMLAnchorElement) return;
         const interrupt = event.key === 'Escape' || (event.key === 'c' && event.ctrlKey);
