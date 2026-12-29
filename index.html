@@ -312,7 +312,19 @@
 
     /* ---------- Typing ---------- */
 
-    const typing = { line: 0, token: 0, char: 0, element: null, done: false };
+    // Everything is typed in order: the class, the method signature, its body
+    // and the closing brace. The signature keeps its own container because it
+    // becomes the button; the newline after it lives between the containers.
+    function segments() {
+      return [
+        { container: source, lines: layout.lines, newline: true },
+        { container: action, lines: layout.summon.signature, newline: false },
+        { container: body, lines: layout.summon.body, newline: true },
+        { container: closing, lines: CLOSING_LINES, newline: true },
+      ];
+    }
+
+    const typing = { segment: 0, line: 0, token: 0, char: 0, element: null, done: false };
 
     function delay(cls) {
       const comment = cls === 'doc' || cls === 'meta' || cls === 'frame';
@@ -321,12 +333,22 @@
 
     function typeNext() {
       if (typing.done) return;
-      const lines = layout.lines;
-      if (typing.line >= lines.length) return finish();
+      const parts = segments();
+      if (typing.segment >= parts.length) return finish();
+
+      const { container, lines, newline } = parts[typing.segment];
+      if (typing.line === 0 && typing.token === 0 && typing.char === 0) container.after(cursor);
+
+      if (typing.line >= lines.length) {
+        typing.segment += 1;
+        typing.line = 0;
+        setTimeout(typeNext, 70);
+        return;
+      }
 
       const tokens = lines[typing.line];
       if (typing.token >= tokens.length) {
-        source.append('\n');
+        if (newline || typing.line < lines.length - 1) container.append('\n');
         typing.line += 1;
         typing.token = 0;
         typing.char = 0;
@@ -338,7 +360,7 @@
       const t = tokens[typing.token];
       if (!typing.element) {
         typing.element = tokenElement({ cls: t.cls, href: t.href });
-        source.append(typing.element);
+        container.append(typing.element);
       }
       typing.element.textContent += t.text[typing.char];
       typing.char += 1;
@@ -366,7 +388,6 @@
       cursor.remove();
 
       renderAll();
-      pre.append(action, '\n', body, closing);
       document.body.append(canvas);
       // Sample the artwork and measure the characters after the first paint,
       // so the first tap starts the animation at once.
@@ -598,7 +619,7 @@
 
     /* ---------- Start ---------- */
 
-    pre.append(source, cursor);
+    pre.append(source, cursor, action, '\n', body, closing);
     build();
 
     let resizeFrame = 0;
