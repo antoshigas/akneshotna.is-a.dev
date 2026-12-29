@@ -291,7 +291,7 @@
         [plain('{')],
         [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', 'summon'), plain('(): '), kw('void')],
         [plain('    {')],
-        [plain('        '), kw('new'), plain(' '), type('ElePHPant'), plain('()->'), token('fn', 'draw'), plain('('), kw('new'), plain(' '), type('Canvas'), plain('());')],
+        [plain('        '), kw('new'), plain(' '), type('ElePHPant'), plain('()->'), token('fn', 'draw'), plain('();')],
         [plain('    }')],
       ];
     }
@@ -322,10 +322,11 @@
         [frame(' */')],
         [kw('final'), plain(' '), kw('class'), plain(' '), type('ElePHPant')],
         [plain('{')],
-        [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', 'draw'), plain('('), type('Canvas'), plain(' $to): '), kw('void')],
-        [plain('    {')],
+        [plain('    '), kw('public'), plain(' '), kw('function'), plain(' '), token('fn', 'draw'), plain('(')],
+        [plain('        '), type('Canvas'), plain(' $canvas = '), kw('new'), plain(' '), type('Canvas'), plain('(),')],
+        [plain('    ): '), kw('void'), plain(' {')],
         [plain('        '), kw('foreach'), plain(' ($this->'), token('fn', 'outline'), plain('() '), kw('as'), plain(' $dot) {')],
-        [plain('            $to->'), token('fn', 'plot'), plain('($dot);')],
+        [plain('            $canvas->'), token('fn', 'plot'), plain('($dot);')],
         [plain('        }')],
         [plain('    }')],
       ];
