@@ -366,6 +366,9 @@
       renderAll();
       pre.append(action, '\n', body, closing);
       document.body.append(canvas);
+      // Sample the artwork and measure the characters after the first paint,
+      // so the first tap starts the animation at once.
+      requestAnimationFrame(() => setTimeout(scene.prepare, 0));
 
       action.addEventListener('click', scene.toggle);
       action.addEventListener('keydown', (event) => {
@@ -470,13 +473,14 @@
       let ctx = null;
       let points = [];
       let chars = [];
+      let origins = [];
       let progress = 0;
       let summoned = false;
       let rafId = 0;
       let last = 0;
 
       // One Range per visible character: the particles start from these positions.
-      function collectChars() {
+      function measureChars() {
         chars = [];
         const range = document.createRange();
         for (const node of source.children) {
@@ -488,12 +492,19 @@
             chars.push(range.cloneRange());
           }
         }
+        origins = chars.map((r) => r.getBoundingClientRect());
+      }
+
+      function prepare() {
+        if (ctx) return;
+        ctx = canvas.getContext('2d');
+        points = elephant();
+        measureChars();
       }
 
       function place() {
         const width = document.documentElement.clientWidth;
         const bottom = Math.max(1, action.getBoundingClientRect().top - ART.margin);
-        const origins = chars.map((r) => r.getBoundingClientRect());
 
         const scale = Math.min(width / (ART.width + 2 * ART.margin), bottom / (ART.height + 2 * ART.margin), ART.maxScale);
         const ratio = Math.min(devicePixelRatio, 2);
@@ -554,11 +565,7 @@
       }
 
       function toggle() {
-        if (!ctx) {
-          ctx = canvas.getContext('2d');
-          points = elephant();
-          collectChars();
-        }
+        prepare();
         summoned = !summoned;
         setAction(summoned);
         // The faded code must not stay focusable or clickable behind the elephant.
@@ -569,7 +576,7 @@
 
       // Called after the code has been rebuilt for a new viewport.
       function refresh() {
-        if (ctx) collectChars();
+        if (ctx) measureChars();
         if (progress) {
           place();
           play();
@@ -579,6 +586,7 @@
       reducedMotion.addEventListener('change', () => { if (ctx) play(); });
 
       return {
+        prepare,
         toggle,
         refresh,
         get summoned() { return summoned; },
