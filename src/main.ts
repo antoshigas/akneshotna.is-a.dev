@@ -139,6 +139,7 @@ const pre = element('code', HTMLPreElement);
 const tabs = [...document.querySelectorAll<HTMLButtonElement>('button.tab')];
 const terminal = element('terminal', HTMLButtonElement);
 const command = element('command', HTMLSpanElement);
+const hint = element('hint', HTMLSpanElement);
 const position = element('position', HTMLSpanElement);
 const source = document.createElement('span');
 const cursor = document.createElement('span');
@@ -275,7 +276,7 @@ const typing: Typing = { segment: 0, line: 0, token: 0, char: 0, column: 1, elem
 
 function delay(cls: TokenClass): number {
   const comment = cls === 'doc' || cls === 'frame';
-  return comment ? 3 + Math.random() * 6 : 8 + Math.random() * 16;
+  return comment ? 2 + Math.random() * 5 : 6 + Math.random() * 12;
 }
 
 function typeNext(): void {
@@ -306,7 +307,7 @@ function typeNext(): void {
     typing.char = 0;
     typing.column = 1;
     typing.element = null;
-    setTimeout(typeNext, tokens.length ? 70 : 30);
+    setTimeout(typeNext, tokens.length ? 55 : 30);
     return;
   }
 
@@ -408,6 +409,8 @@ function showPosition(line: number, column: number): void {
 function setCommand(summoned: boolean): void {
   render(command, summoned ? CLEAR_COMMAND : RUN_COMMAND);
   command.after(cursor);
+  // The Enter cue has done its job once the command has run.
+  if (summoned) hint.remove();
   terminal.setAttribute('aria-label', summoned ? 'Clear the terminal and show the code' : 'Run the command and summon the elephant');
 }
 

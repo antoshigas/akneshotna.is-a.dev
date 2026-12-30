@@ -22,9 +22,9 @@ $phone: 600px;
 $narrow: 420px;
 $gutter: 1.2rem;
 
-// The prompt and the run command: 48 glyphs. A monospace glyph advances
-// 0.6em; a little extra keeps a wider prompt glyph from a fallback font on the line.
-$command-glyphs: 48 * .65;
+// The prompt, the run command and the Enter cue: 50 glyphs. A monospace glyph
+// advances 0.6em; a little extra keeps wider glyphs from a fallback font on the line.
+$command-glyphs: 50 * .65;
 
 // Horizontal padding that respects the notch
 @mixin inset($top, $bottom) {
@@ -240,6 +240,19 @@ a,
 
 .prompt {
   color: $green;
+}
+
+// The Enter cue appears once the command is ready and goes away after its first run
+.hint {
+  margin-left: .6em;
+  color: $muted;
+  font-size: .85em;
+  opacity: 0;
+  transition: opacity .4s;
+
+  .terminal:enabled & {
+    opacity: 1;
+  }
 }
 
 .elephant {
