@@ -244,21 +244,19 @@ function build(): boolean {
 
 /* ---------- Typing ---------- */
 
-// Everything is typed in order: the class, the closing brace and then the
-// command in the terminal. The brace has its own container so the cursor
-// can rest after it; the command is typed into the terminal button.
+// The class and the closing brace are typed in order. The brace has its own
+// container so the cursor can rest after it before it moves to the prompt.
+// The command is not typed: it waits at the prompt as a suggestion.
 interface Segment {
   readonly container: HTMLElement;
   readonly lines: readonly Line[];
   readonly newline: boolean;
-  readonly caret: boolean;
 }
 
 function segments(): Segment[] {
   return [
-    { container: source, lines: layout.lines, newline: true, caret: true },
-    { container: closing, lines: CLOSING_LINES, newline: false, caret: true },
-    { container: command, lines: RUN_COMMAND, newline: false, caret: false },
+    { container: source, lines: layout.lines, newline: true },
+    { container: closing, lines: CLOSING_LINES, newline: false },
   ];
 }
 
@@ -288,14 +286,15 @@ function typeNext(): void {
     return;
   }
 
-  const { container, lines, newline, caret } = part;
+  const { container, lines, newline } = part;
   if (typing.line === 0 && typing.token === 0 && typing.char === 0) container.after(cursor);
 
   const tokens = lines[typing.line];
   if (!tokens) {
     typing.segment += 1;
     typing.line = 0;
-    setTimeout(typeNext, 70);
+    // A longer rest after the last brace, before the cursor moves to the prompt.
+    setTimeout(typeNext, typing.segment < parts.length ? 70 : 500);
     return;
   }
 
@@ -315,12 +314,10 @@ function typeNext(): void {
     typing.element = tokenElement({ ...t, text: '' });
     container.append(typing.element);
   }
-  if (t.text) {
-    typing.element.textContent += t.text.charAt(typing.char);
-    typing.char += 1;
-    typing.column += 1;
-    if (caret) showPosition(parts.slice(0, typing.segment).reduce((n, part) => n + part.lines.length, 0) + typing.line + 1, typing.column);
-  }
+  typing.element.textContent += t.text.charAt(typing.char);
+  typing.char += 1;
+  typing.column += 1;
+  showPosition(parts.slice(0, typing.segment).reduce((n, part) => n + part.lines.length, 0) + typing.line + 1, typing.column);
   if (typing.char >= t.text.length) {
     typing.token += 1;
     typing.char = 0;
@@ -408,7 +405,8 @@ function showPosition(line: number, column: number): void {
 
 function setCommand(summoned: boolean): void {
   render(command, summoned ? CLEAR_COMMAND : RUN_COMMAND);
-  command.after(cursor);
+  // The suggestion follows the cursor, as a shell completes a line from its history.
+  command.before(cursor);
   // The Enter cue has done its job once the command has run.
   if (summoned) hint.remove();
   terminal.setAttribute('aria-label', summoned ? 'Clear the terminal and show the code' : 'Run the command and summon the elephant');

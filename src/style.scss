@@ -188,6 +188,18 @@ a,
   }
 }
 
+// The prompt and the suggestion light up when the terminal is about to run the command
+@mixin ready {
+  .prompt {
+    color: $accent;
+  }
+
+  .command {
+    filter: none;
+    opacity: 1;
+  }
+}
+
 // The terminal dock: one command line, the whole row is the button
 .terminal {
   display: block;
@@ -226,20 +238,28 @@ a,
     cursor: default;
   }
 
-  &:active:enabled .prompt,
-  &:focus-visible .prompt {
-    color: $accent;
+  &:active:enabled,
+  &:focus-visible {
+    @include ready;
   }
 
   @media (hover: hover) {
-    &:hover:enabled .prompt {
-      color: $accent;
+    &:hover:enabled {
+      @include ready;
     }
   }
 }
 
 .prompt {
   color: $green;
+}
+
+// The command waits at the prompt as a suggestion, the way a shell completes
+// a line from its history; it lights up when the terminal is about to run it
+.command {
+  filter: grayscale(1);
+  opacity: .55;
+  transition: filter .25s, opacity .25s;
 }
 
 // The Enter cue appears once the command is ready and goes away after its first run
