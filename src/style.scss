@@ -20,10 +20,15 @@ $syntax: (
 
 $phone: 600px;
 $narrow: 420px;
+$gutter: 1.2rem;
+
+// The prompt and the run command: 48 glyphs. A monospace glyph advances
+// 0.6em; a little extra keeps a wider prompt glyph from a fallback font on the line.
+$command-glyphs: 48 * .65;
 
 // Horizontal padding that respects the notch
 @mixin inset($top, $bottom) {
-  padding: $top max(1.2rem, env(safe-area-inset-right)) $bottom max(1.2rem, env(safe-area-inset-left));
+  padding: $top max($gutter, env(safe-area-inset-right)) $bottom max($gutter, env(safe-area-inset-left));
 }
 
 html {
@@ -45,7 +50,9 @@ body {
 }
 
 main {
+  // The small viewport: with the address bar shown, 100vh would leave a scroll on phones
   min-height: 100vh;
+  min-height: 100svh;
   display: grid;
   place-items: center;
 }
@@ -201,14 +208,13 @@ a,
   -webkit-user-select: none;
   user-select: none;
 
+  // On phones the command shrinks to stay on one line; should it still not fit,
+  // it wraps only at its break opportunity
   @media (max-width: $phone) {
     min-height: 40px;
     padding-top: .45em;
     padding-bottom: .45em;
-  }
-
-  // On the narrowest phones the command wraps, only at its break opportunity
-  @media (max-width: $narrow) {
+    font-size: min(1em, calc((100vw - 2 * $gutter) / $command-glyphs));
     white-space: pre-wrap;
 
     span {
