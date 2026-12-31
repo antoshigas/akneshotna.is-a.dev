@@ -246,7 +246,7 @@ function build(): boolean {
 
 // The class and the closing brace are typed in order. The brace has its own
 // container so the cursor can rest after it before it moves to the prompt.
-// The command is not typed: it waits at the prompt as a suggestion.
+// The command is not typed: it is pasted into the terminal afterwards.
 interface Segment {
   readonly container: HTMLElement;
   readonly lines: readonly Line[];
@@ -347,8 +347,15 @@ function finish(): void {
   // so the first tap starts the animation at once.
   requestAnimationFrame(() => setTimeout(scene.prepare, 0));
 
-  // A tap that only skipped the typing must not run the command or switch files as well.
-  setTimeout(() => { terminal.disabled = false; tabs.forEach((tab) => { tab.disabled = false; }); }, 300);
+  // The cursor moves to the empty prompt; a moment later the command is pasted in.
+  // The wait also keeps a tap that only skipped the typing from running the command.
+  command.after(cursor);
+  setTimeout(() => {
+    setCommand(false);
+    command.classList.add('pasted');
+    terminal.disabled = false;
+    tabs.forEach((tab) => { tab.disabled = false; });
+  }, reducedMotion.matches ? 0 : 350);
   tabs.forEach((tab) => {
     tab.addEventListener('click', (event) => {
       if (event.detail) tab.blur();
@@ -384,7 +391,6 @@ function renderAll(): void {
   render(source, layout.lines);
   source.append('\n');
   render(closing, CLOSING_LINES);
-  setCommand(scene.summoned);
   showPosition(layout.lines.length + CLOSING_LINES.length, 2);
 }
 
@@ -405,8 +411,6 @@ function showPosition(line: number, column: number): void {
 
 function setCommand(summoned: boolean): void {
   render(command, summoned ? CLEAR_COMMAND : RUN_COMMAND);
-  // The suggestion follows the cursor, as a shell completes a line from its history.
-  command.before(cursor);
   // The Enter cue has done its job once the command has run.
   if (summoned) hint.remove();
   terminal.setAttribute('aria-label', summoned ? 'Clear the terminal and show the code' : 'Run the command and summon the elephant');

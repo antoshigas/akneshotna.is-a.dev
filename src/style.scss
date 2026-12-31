@@ -7,6 +7,7 @@ $line: #1c2540;
 $accent: #c084fc;
 $green: #86efac;
 $glow: #22c55e99;
+$paste: #9fb0c840;
 
 $syntax: (
   keyword: $accent,
@@ -188,18 +189,6 @@ a,
   }
 }
 
-// The prompt and the suggestion light up when the terminal is about to run the command
-@mixin ready {
-  .prompt {
-    color: $accent;
-  }
-
-  .command {
-    filter: none;
-    opacity: 1;
-  }
-}
-
 // The terminal dock: one command line, the whole row is the button
 .terminal {
   display: block;
@@ -238,14 +227,14 @@ a,
     cursor: default;
   }
 
-  &:active:enabled,
-  &:focus-visible {
-    @include ready;
+  &:active:enabled .prompt,
+  &:focus-visible .prompt {
+    color: $accent;
   }
 
   @media (hover: hover) {
-    &:hover:enabled {
-      @include ready;
+    &:hover:enabled .prompt {
+      color: $accent;
     }
   }
 }
@@ -254,12 +243,19 @@ a,
   color: $green;
 }
 
-// The command waits at the prompt as a suggestion, the way a shell completes
-// a line from its history; it lights up when the terminal is about to run it
-.command {
-  filter: grayscale(1);
-  opacity: .55;
-  transition: filter .25s, opacity .25s;
+// The command lands in the row at once, with the standout zsh gives pasted text
+.pasted {
+  animation: paste .3s steps(1);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes paste {
+  from {
+    background: $paste;
+  }
 }
 
 // The Enter cue appears once the command is ready and goes away after its first run
